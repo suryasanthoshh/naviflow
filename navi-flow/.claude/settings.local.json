@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(rm -rf node_modules package-lock.json)",
+      "Bash(rm -f jsconfig.json jsconfig.js components.json)",
+      "Bash(npm install *)",
+      "Bash(node --check server/index.js)",
+      "Bash(curl *)",
+      "Bash(cmd.exe *)"
+    ]
+  }
+}

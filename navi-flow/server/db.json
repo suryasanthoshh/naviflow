@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "id": "7c616f98-cef8-419b-a3b8-adc0f7ec950d",
+      "email": "naviflow@naviflow.com",
+      "passwordHash": "$2a$10$WgbVkR.TP8mlv0hDCTsjfOJMsbhlf0RR3iOebtJHffCw48RbDPufy",
+      "role": "admin",
+      "createdAt": "2026-05-16T04:56:09.294Z"
+    },
+    {
+      "id": "04bc3c76-7851-4aab-ba46-7fddf2934845",
+      "email": "client@naviflow.com",
+      "passwordHash": "$2a$10$3UUgY335Yx97k1Uj5qm/aOHtUOtItjE07u65RsmCbKWWIzTlaTf3u",
+      "role": "user",
+      "createdAt": "2026-05-16T04:57:57.016Z"
+    }
+  ],
+  "trips": [],
+  "resetTokens": {}
+}

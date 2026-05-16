@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { MapPin, ArrowRight, Clock, Fuel } from "lucide-react";
+import { ArrowRight, Clock, Fuel, MapPin } from "lucide-react";
 import { format } from "date-fns";
 
 const statusStyles = {
@@ -9,23 +9,29 @@ const statusStyles = {
 };
 
 export default function TripCard({ trip }) {
-  const s = statusStyles[trip.status];
-  const visitedStops = (trip.stops || []).filter(s => s.visited).length;
-  const totalStops = (trip.stops || []).length;
+  const style = statusStyles[trip.status];
+  const stops = trip.stops || [];
+  const visited = stops.filter((s) => s.visited).length;
 
   return (
     <Link to={`/trip/${trip.id}`} className="block group">
-      <div className="bg-card border border-border rounded-2xl p-5 hover:border-primary/30 hover:shadow-md transition-all duration-200">
+      <div className="bg-card border border-border rounded-2xl p-5 hover:border-primary/30 hover:shadow-md transition-all">
         <div className="flex items-start justify-between mb-3">
           <div>
-            <h3 className="font-semibold text-sm group-hover:text-primary transition-colors">{trip.title}</h3>
+            <h3 className="font-semibold text-sm group-hover:text-primary transition-colors">
+              {trip.title}
+            </h3>
             {trip.start_date && (
-              <p className="text-xs text-muted-foreground mt-0.5">{format(new Date(trip.start_date), "MMM d, yyyy")}</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                {format(new Date(trip.start_date), "MMM d, yyyy")}
+              </p>
             )}
           </div>
-          <span className={`text-xs font-medium px-2 py-0.5 rounded-full border flex items-center gap-1.5 ${s.bg}`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${s.dot}`} />
-            {s.label}
+          <span
+            className={`text-xs font-medium px-2 py-0.5 rounded-full border flex items-center gap-1.5 ${style.bg}`}
+          >
+            <span className={`w-1.5 h-1.5 rounded-full ${style.dot}`} />
+            {style.label}
           </span>
         </div>
 
@@ -52,10 +58,10 @@ export default function TripCard({ trip }) {
         )}
 
         <div className="flex items-center gap-4 text-xs text-muted-foreground">
-          {totalStops > 0 && (
+          {stops.length > 0 && (
             <span className="flex items-center gap-1">
               <MapPin className="w-3 h-3" />
-              {trip.status === "active" ? `${visitedStops}/${totalStops}` : totalStops} stops
+              {trip.status === "active" ? `${visited}/${stops.length}` : stops.length} stops
             </span>
           )}
           {trip.estimated_duration_minutes && (
@@ -66,14 +72,9 @@ export default function TripCard({ trip }) {
           )}
           {trip.estimated_fuel_cost && (
             <span className="flex items-center gap-1">
-              <Fuel className="w-3 h-3" />
-              ${trip.estimated_fuel_cost.toFixed(0)}
+              <Fuel className="w-3 h-3" />${trip.estimated_fuel_cost.toFixed(0)}
             </span>
           )}
-        </div>
-
-        <div className="flex justify-end mt-3">
-          <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
         </div>
       </div>
     </Link>
