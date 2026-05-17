@@ -24,6 +24,9 @@ const request = async (path, { method = "GET", body, auth = true } = {}) => {
   return res.status === 204 ? null : res.json();
 };
 
+const qs = (params) =>
+  "?" + Object.entries(params).filter(([, v]) => v != null).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
+
 export const api = {
   auth: {
     register: (email, password) => request("/auth/register", { method: "POST", body: { email, password }, auth: false }),
@@ -38,10 +41,23 @@ export const api = {
     get: (id) => request(`/trips/${id}`),
     create: (data) => request("/trips", { method: "POST", body: data }),
     update: (id, data) => request(`/trips/${id}`, { method: "PATCH", body: data }),
+    delete: (id) => request(`/trips/${id}`, { method: "DELETE" }),
+    share: (id) => request(`/trips/${id}/share`, { method: "POST" }),
+    invite: (id, email) => request(`/trips/${id}/invite`, { method: "POST", body: { email } }),
+  },
+  ai: {
+    itinerary: (data) => request("/itinerary/generate", { method: "POST", body: data }),
+    pack: (data) => request("/pack/generate", { method: "POST", body: data }),
+    chat: (message, tripId) => request("/chat", { method: "POST", body: { message, tripId } }),
   },
   checklist: {
     generate: (title, destination) =>
       request("/checklist/generate", { method: "POST", body: { title, destination } }),
+  },
+  weather: (lat, lng) => request(`/weather${qs({ lat, lng })}`),
+  currency: (from, to, amount) => request(`/currency${qs({ from, to, amount })}`),
+  share: {
+    get: (token) => request(`/share/${token}`, { auth: false }),
   },
   admin: {
     users: () => request("/admin/users"),

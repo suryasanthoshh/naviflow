@@ -8,6 +8,7 @@ import ForgotPassword from "@/pages/ForgotPassword";
 import ResetPassword from "@/pages/ResetPassword";
 import Trips from "@/pages/Trips";
 import TripDetail from "@/pages/TripDetail";
+import PublicTrip from "@/pages/PublicTrip";
 import Admin from "@/pages/Admin";
 import NotFound from "@/pages/NotFound";
 
@@ -25,6 +26,7 @@ export default function App() {
             <Route path="/register" element={<Register />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/share/:token" element={<PublicTrip />} />
             <Route element={<ProtectedRoute />}>
               <Route path="/" element={<Trips />} />
               <Route path="/trip/:id" element={<TripDetail />} />

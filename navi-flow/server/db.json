@@ -15,6 +15,454 @@
       "createdAt": "2026-05-16T04:57:57.016Z"
     }
   ],
-  "trips": [],
-  "resetTokens": {}
+  "trips": [
+    {
+      "id": "a16c4c61-6658-4abd-9e9b-7bc21a83355a",
+      "userId": "04bc3c76-7851-4aab-ba46-7fddf2934845",
+      "status": "completed",
+      "progress_percent": 100,
+      "stops": [
+        {
+          "name": "Half Moon Bay",
+          "address": "Half Moon Bay, CA, USA",
+          "lat": 37.4636,
+          "lng": -122.4286,
+          "visited": true,
+          "visited_at": "2026-05-16T18:45:00.065Z"
+        },
+        {
+          "name": "Santa Cruz",
+          "address": "Santa Cruz, CA, USA",
+          "lat": 36.9741,
+          "lng": -122.0308,
+          "visited": true,
+          "visited_at": "2026-05-16T18:45:00.511Z"
+        },
+        {
+          "name": "Monterey",
+          "address": "Monterey, CA, USA",
+          "lat": 36.6002,
+          "lng": -121.8947,
+          "visited": true,
+          "visited_at": "2026-05-16T18:45:00.923Z"
+        },
+        {
+          "name": "Big Sur",
+          "address": "Big Sur, CA, USA",
+          "lat": 36.2704,
+          "lng": -121.8081,
+          "visited": true,
+          "visited_at": "2026-05-16T18:45:01.345Z"
+        },
+        {
+          "name": "San Luis Obispo",
+          "address": "San Luis Obispo, CA, USA",
+          "lat": 35.2828,
+          "lng": -120.6596,
+          "visited": true,
+          "visited_at": "2026-05-16T18:45:01.747Z"
+        },
+        {
+          "name": "Santa Barbara",
+          "address": "Santa Barbara, CA, USA",
+          "lat": 34.4208,
+          "lng": -119.6982,
+          "visited": true,
+          "visited_at": "2026-05-16T18:45:02.105Z"
+        }
+      ],
+      "trip_checklist": [
+        {
+          "item": "Driver license and registration",
+          "checked": true
+        },
+        {
+          "item": "Vehicle insurance documents",
+          "checked": true
+        },
+        {
+          "item": "Roadside assistance card",
+          "checked": true
+        },
+        {
+          "item": "Phone charger + 12V adapter",
+          "checked": true
+        },
+        {
+          "item": "Offline maps downloaded",
+          "checked": true
+        },
+        {
+          "item": "Sunglasses and sunscreen",
+          "checked": true
+        },
+        {
+          "item": "Water bottle (2L)",
+          "checked": true
+        },
+        {
+          "item": "Snacks for the road",
+          "checked": true
+        },
+        {
+          "item": "First aid kit",
+          "checked": false
+        },
+        {
+          "item": "Spare tire and jack",
+          "checked": false
+        },
+        {
+          "item": "Tire pressure gauge",
+          "checked": false
+        },
+        {
+          "item": "Reusable camera",
+          "checked": false
+        },
+        {
+          "item": "Hiking shoes (Big Sur trails)",
+          "checked": false
+        },
+        {
+          "item": "Cash and cards",
+          "checked": false
+        }
+      ],
+      "title": "California Coast Benchmark Drive",
+      "origin": "San Francisco",
+      "origin_lat": 37.7749,
+      "origin_lng": -122.4194,
+      "destination": "Los Angeles",
+      "destination_lat": 34.0522,
+      "destination_lng": -118.2437,
+      "start_date": "2026-05-15T12:00",
+      "estimated_distance_km": 718,
+      "estimated_duration_minutes": 593,
+      "fuel_price_per_liter": 1.85,
+      "vehicle_consumption_per_100km": 7.5,
+      "estimated_fuel_cost": 99.63419662500003,
+      "current_location": "Al Qasimia, Sharjah, Sharjah Emirate, United Arab Emirates",
+      "current_lat": 25.33692209479732,
+      "current_lng": 55.39177233673795,
+      "createdAt": "2026-05-16T06:14:09.087Z",
+      "shareToken": "c99e7a593728d639"
+    },
+    {
+      "id": "673c7d65-e434-4742-a274-5956b6c884fa",
+      "userId": "04bc3c76-7851-4aab-ba46-7fddf2934845",
+      "status": "planned",
+      "progress_percent": 0,
+      "stops": [
+        {
+          "name": "Manteca",
+          "address": "Manteca, CA, USA",
+          "lat": 37.7975,
+          "lng": -121.216,
+          "visited": false
+        },
+        {
+          "name": "Oakdale",
+          "address": "Oakdale, CA, USA",
+          "lat": 37.7666,
+          "lng": -120.8472,
+          "visited": false
+        }
+      ],
+      "trip_checklist": [
+        {
+          "item": "Park pass / reservation confirmation",
+          "checked": false
+        },
+        {
+          "item": "Hiking boots",
+          "checked": false
+        },
+        {
+          "item": "Warm layers (cold nights)",
+          "checked": false
+        },
+        {
+          "item": "Bear-safe food container",
+          "checked": false
+        },
+        {
+          "item": "Headlamp + spare batteries",
+          "checked": false
+        },
+        {
+          "item": "Sunscreen and bug spray",
+          "checked": false
+        },
+        {
+          "item": "Water bottles (3L per person)",
+          "checked": false
+        },
+        {
+          "item": "Camera",
+          "checked": false
+        },
+        {
+          "item": "Phone charger",
+          "checked": false
+        },
+        {
+          "item": "First aid kit",
+          "checked": false
+        }
+      ],
+      "title": "Yosemite Weekend",
+      "origin": "San Francisco",
+      "origin_lat": 37.7749,
+      "origin_lng": -122.4194,
+      "destination": "Yosemite Valley",
+      "destination_lat": 37.7456,
+      "destination_lng": -119.5936,
+      "start_date": "2026-06-20T07:00:00.000Z",
+      "estimated_distance_km": 310,
+      "estimated_duration_minutes": 240,
+      "fuel_price_per_liter": 1.85,
+      "vehicle_consumption_per_100km": 7.5,
+      "estimated_fuel_cost": 43.04,
+      "createdAt": "2026-05-16T06:15:25.313Z",
+      "packing": [
+        {
+          "category": "Documents",
+          "items": [
+            {
+              "item": "Passport / ID",
+              "checked": false
+            },
+            {
+              "item": "Travel insurance",
+              "checked": false
+            },
+            {
+              "item": "Booking confirmations",
+              "checked": false
+            },
+            {
+              "item": "Visa (if needed)",
+              "checked": false
+            },
+            {
+              "item": "Emergency contacts",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "category": "Tech",
+          "items": [
+            {
+              "item": "Phone + charger",
+              "checked": false
+            },
+            {
+              "item": "Power adapter",
+              "checked": false
+            },
+            {
+              "item": "Headphones",
+              "checked": false
+            },
+            {
+              "item": "Power bank",
+              "checked": false
+            },
+            {
+              "item": "Camera",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "category": "Clothing",
+          "items": [
+            {
+              "item": "3 tops",
+              "checked": false
+            },
+            {
+              "item": "2 bottoms",
+              "checked": false
+            },
+            {
+              "item": "Underwear / socks",
+              "checked": false
+            },
+            {
+              "item": "Sleepwear",
+              "checked": false
+            },
+            {
+              "item": "Comfortable shoes",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "category": "Toiletries",
+          "items": [
+            {
+              "item": "Toothbrush + paste",
+              "checked": false
+            },
+            {
+              "item": "Shampoo",
+              "checked": false
+            },
+            {
+              "item": "Deodorant",
+              "checked": false
+            },
+            {
+              "item": "Skincare",
+              "checked": false
+            },
+            {
+              "item": "Medications",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "category": "Essentials",
+          "items": [
+            {
+              "item": "Wallet / cards",
+              "checked": false
+            },
+            {
+              "item": "Reusable bottle",
+              "checked": false
+            },
+            {
+              "item": "Sunglasses",
+              "checked": false
+            },
+            {
+              "item": "Day bag",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "category": "Cold weather",
+          "items": [
+            {
+              "item": "Heavy jacket",
+              "checked": false
+            },
+            {
+              "item": "Gloves",
+              "checked": false
+            },
+            {
+              "item": "Thermal layer",
+              "checked": false
+            },
+            {
+              "item": "Beanie",
+              "checked": false
+            },
+            {
+              "item": "Scarf",
+              "checked": false
+            }
+          ]
+        }
+      ],
+      "climate": "cold",
+      "chat": [
+        {
+          "role": "user",
+          "content": "Local etiquette tips",
+          "at": 1778957043502
+        },
+        {
+          "role": "assistant",
+          "content": "In Yosemite Valley: greet warmly, learn 2–3 local phrases (\"hello\", \"thank you\"), tip according to local norms (10–15% is broadly safe), and respect religious sites by dressing modestly.",
+          "at": 1778957043509
+        },
+        {
+          "role": "user",
+          "content": "Are there any weather issues?",
+          "at": 1778957052258
+        },
+        {
+          "role": "assistant",
+          "content": "Check the Weather widget in your trip — it pulls the live forecast. Pack a light rain layer year-round; a packable umbrella weighs almost nothing.",
+          "at": 1778957052264
+        }
+      ],
+      "shareToken": "56cf0ed59a0abf47"
+    },
+    {
+      "id": "e5c7168d-564b-4600-a045-ae42b836479d",
+      "userId": "04bc3c76-7851-4aab-ba46-7fddf2934845",
+      "status": "completed",
+      "progress_percent": 100,
+      "stops": [
+        {
+          "name": "Sacramento",
+          "address": "Sacramento, CA, USA",
+          "lat": 38.5816,
+          "lng": -121.4944,
+          "visited": true,
+          "visited_at": "2026-04-12T10:30:00.000Z"
+        },
+        {
+          "name": "Placerville",
+          "address": "Placerville, CA, USA",
+          "lat": 38.7296,
+          "lng": -120.7985,
+          "visited": true,
+          "visited_at": "2026-04-12T11:45:00.000Z"
+        }
+      ],
+      "trip_checklist": [
+        {
+          "item": "Snow chains",
+          "checked": true
+        },
+        {
+          "item": "Ski/snowboard gear",
+          "checked": true
+        },
+        {
+          "item": "Hotel reservation confirmation",
+          "checked": true
+        },
+        {
+          "item": "Warm clothes",
+          "checked": true
+        },
+        {
+          "item": "First aid kit",
+          "checked": true
+        }
+      ],
+      "title": "Lake Tahoe Run (Completed)",
+      "origin": "San Francisco",
+      "origin_lat": 37.7749,
+      "origin_lng": -122.4194,
+      "destination": "South Lake Tahoe",
+      "destination_lat": 38.9399,
+      "destination_lng": -119.9772,
+      "start_date": "2026-04-12T08:00:00.000Z",
+      "estimated_distance_km": 305,
+      "estimated_duration_minutes": 225,
+      "fuel_price_per_liter": 1.8,
+      "vehicle_consumption_per_100km": 7.5,
+      "estimated_fuel_cost": 41.18,
+      "createdAt": "2026-05-16T06:15:25.401Z"
+    }
+  ],
+  "resetTokens": {
+    "ce3a053c449e456a360de1a3b12c711ad7d930bb3d17e8cc": {
+      "userId": "7c616f98-cef8-419b-a3b8-adc0f7ec950d",
+      "expiresAt": 1778912453359
+    }
+  }
 }

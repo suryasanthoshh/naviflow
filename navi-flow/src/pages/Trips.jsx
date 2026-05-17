@@ -4,7 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { MapPin, Navigation, Plus, Shield } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import TripCard from "@/components/trips/TripCard";
-import NewTripModal from "@/components/trips/NewTripModal";
+import TripFormModal from "@/components/trips/TripFormModal";
+import ThemeToggle from "@/components/ThemeToggle";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
 
@@ -39,6 +40,7 @@ export default function Trips() {
                 <Shield className="w-4 h-4" /> Admin
               </Link>
             )}
+            <ThemeToggle />
             <Button onClick={() => setShowNew(true)} size="sm">
               <Plus className="w-4 h-4" /> New Trip
             </Button>
@@ -90,7 +92,7 @@ export default function Trips() {
         )}
       </main>
 
-      {showNew && <NewTripModal onClose={() => setShowNew(false)} onCreated={refetch} />}
+      {showNew && <TripFormModal onClose={() => setShowNew(false)} onSaved={refetch} />}
     </div>
   );
 }
