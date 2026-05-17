@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { api, getToken, setToken, clearToken } from "@/lib/api";
+import { api } from "@/lib/api";
 
 const AuthContext = createContext(null);
 
@@ -8,31 +8,26 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!getToken()) {
-      setLoading(false);
-      return;
-    }
+    // On boot, ask the server who we are. The httpOnly cookie does the auth.
     api.auth
       .me()
       .then(setUser)
-      .catch(() => clearToken())
+      .catch(() => setUser(null))
       .finally(() => setLoading(false));
   }, []);
 
   const login = async (email, password) => {
-    const { access_token, user } = await api.auth.login(email, password);
-    setToken(access_token);
+    const { user } = await api.auth.login(email, password);
     setUser(user);
   };
 
   const register = async (email, password) => {
-    const { access_token, user } = await api.auth.register(email, password);
-    setToken(access_token);
+    const { user } = await api.auth.register(email, password);
     setUser(user);
   };
 
-  const logout = () => {
-    clearToken();
+  const logout = async () => {
+    await api.auth.logout().catch(() => {});
     setUser(null);
   };
 
