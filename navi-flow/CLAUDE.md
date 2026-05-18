@@ -146,6 +146,13 @@ If a task would require touching anything in this list, **stop and ask first**.
 
 ---
 
+## Blocker log
+
+| Date | Blocker | Status |
+|---|---|---|
+| 2026-05-18 | **Frontend↔Backend field-name mismatch.** New Drizzle schema returns trip fields in camelCase (`destinationLat`, `progressPercent`, `startDate`, etc.); legacy frontend components in `src/components/trip-detail/*` and `src/pages/TripDetail.jsx` still read snake_case (`destination_lat`, `progress_percent`, `start_date`). Login now works, but trip-detail rendering will be partially broken until the frontend is updated or a response transformer is added. Also missing in the new schema: `current_lat`, `current_lng`, `current_location` (used by LiveTracker PATCH) and `trip_checklist` (used by TripChecklist). | Open — needs Day 1.5 follow-up: add missing columns to schema, regenerate migration, and either (a) add a snake_case output transformer in `routes/trips.js` or (b) update the 8 frontend files. |
+| 2026-05-18 | Cut-list items still referenced in the frontend: `src/pages/Admin.jsx`, `src/pages/PublicTrip.jsx`, `src/components/trip-detail/Journal.jsx`, `src/components/trip-detail/Assistant.jsx`, plus the `journal`, `assistant`, `share` tabs in `TripDetail.jsx`. Backend routes for admin/share were never built into the new server. | Open — Day 4 cleanup. |
+
 ## Working agreement with the user
 
 - One day at a time. Each day ends with green tests, clean commits, a PR description. **Wait for merge before starting the next day.**
@@ -160,6 +167,8 @@ If a task would require touching anything in this list, **stop and ask first**.
 
 | Date | Decision | Rationale |
 |---|---|---|
+| 2026-05-18 | Use `dialect: "sqlite"` for drizzle-kit migration *generation* with `file:` URL, apply migrations programmatically via `server/db/init.js` using `@libsql/client`. | drizzle-kit's `turso` dialect refuses an empty authToken (required for local `file:` URLs). The libSQL client transparently handles both `file:` and `libsql://` URLs, so the same init script works for local dev and Turso prod. |
+| 2026-05-18 | Mount `metaRoutes` BEFORE `aiRoutes` in `server/index.js`. | Both are mounted under `/api`. `aiRoutes` applies `router.use(auth)`, which would otherwise intercept `/api/health` (a public route on metaRoutes) and return 401. |
 | 2026-05-17 | Place `CLAUDE.md` at `navi-flow/CLAUDE.md`, not git root. | Project working directory is `navi-flow/`; Claude Code auto-loads the nearest CLAUDE.md upward. The git root only holds the README. |
 | 2026-05-17 | Replace wide `PATCH /api/trips/:id` with narrow per-action endpoints (`PUT /:id/stops`, `PUT /:id/checklist`, `POST /:id/status`, etc.) — proposed for Day 1. | Allowlisting fields on one wide PATCH is fragile and hard to audit. Separate endpoints make the threat model explicit and let Zod schemas stay tight. Each frontend caller already knows which collection it's editing. |
 | 2026-05-17 | Cookies with `SameSite=Lax`, no separate CSRF tokens. | Auth endpoints are POST-only, no cross-site forms, soft-launch scale. Re-evaluate if we add public POST forms or third-party embeds. |
