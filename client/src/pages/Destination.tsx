@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Heart, MapPin, Plus, Globe, Calendar, ScrollText, Lightbulb, Sun } from 'lucide-react';
+import { MapPin, Plus, Globe, Calendar, ScrollText, Lightbulb, Sun } from 'lucide-react';
+import { SaveHeart } from '@/components/shared/SaveHeart';
 import { toast } from 'sonner';
 import { PageWrapper } from '@/components/shared/PageWrapper';
 import { Button } from '@/components/ui/Button';
@@ -134,7 +135,7 @@ export default function DestinationPage() {
             <Button
               variant={isSaved ? 'secondary' : 'outline'}
               size="sm"
-              icon={<Heart className={isSaved ? 'fill-current' : ''} />}
+              icon={<SaveHeart active={isSaved} size={16} />}
               onClick={() => toggleSave(dest.id)}
             >
               {isSaved ? 'Saved' : 'Save'}
@@ -294,7 +295,7 @@ export default function DestinationPage() {
               <Button
                 variant={isSaved ? 'secondary' : 'outline'}
                 className="w-full"
-                icon={<Heart className={isSaved ? 'fill-current' : ''} />}
+                icon={<SaveHeart active={isSaved} size={16} />}
                 onClick={() => toggleSave(dest.id)}
               >
                 {isSaved ? 'Saved' : 'Save'}
@@ -320,10 +321,19 @@ export default function DestinationPage() {
               <Link
                 key={r.id}
                 to={`/destination/${r.id}`}
-                className="shrink-0 w-56 rounded-2xl overflow-hidden bg-white dark:bg-forest-900/40 border border-sage-300/30 hover:shadow-lift hover:-translate-y-0.5 transition-all duration-200"
+                className="group shrink-0 w-56 rounded-2xl overflow-hidden bg-white dark:bg-forest-900/40 border border-sage-300/30 hover:shadow-lift hover:-translate-y-0.5 transition-all duration-200"
               >
-                <div className="h-32">
-                  <SmartImage src={r.image} alt={r.name} containerClassName="h-full w-full" />
+                <div className="relative h-32 overflow-hidden">
+                  <div className="absolute inset-0 transition-transform duration-300 ease-out group-hover:scale-105">
+                    <SmartImage src={r.image} alt={r.name} containerClassName="h-full w-full" fallbackSeed={r.id} />
+                  </div>
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-900/40 via-forest-900/0 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300" />
+                  <span
+                    aria-hidden
+                    className="absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-white/90 text-forest-900 text-[10px] font-medium tracking-wider uppercase opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+                  >
+                    View
+                  </span>
                 </div>
                 <div className="p-3">
                   <p className="font-serif text-lg leading-tight">{r.name}</p>

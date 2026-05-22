@@ -4,6 +4,7 @@ import { Avatar } from '@/components/ui/Avatar';
 import { useUserStore } from '@/store/useUserStore';
 import { useMemoryStore } from '@/store/useMemoryStore';
 import { preloadRoute } from '@/lib/routes';
+import { NumberRoll } from '@/components/shared/NumberRoll';
 
 export function TopBar() {
   const name = useUserStore((s) => s.name);
@@ -48,7 +49,7 @@ export function TopBar() {
           <Heart className="h-4 w-4" />
           {savedCount > 0 && (
             <span className="absolute -top-0.5 -right-0.5 h-4 min-w-4 px-1 rounded-full bg-sage-700 text-cream-50 text-[10px] font-medium inline-flex items-center justify-center">
-              {savedCount}
+              <NumberRoll value={savedCount} duration={400} />
             </span>
           )}
         </Link>

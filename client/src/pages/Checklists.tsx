@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CheckSquare, Plus, Trash2, Sparkles, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -12,6 +12,9 @@ import { SkeletonCard } from '@/components/ui/Skeleton';
 import { Checklists, type Checklist } from '@/lib/api';
 import { CHECKLIST_TEMPLATES } from '@/lib/destinations';
 import { cn } from '@/lib/utils';
+import { playChime } from '@/lib/soundFx';
+import { NumberRoll } from '@/components/shared/NumberRoll';
+import { PullToRefresh } from '@/components/shared/PullToRefresh';
 
 export default function ChecklistsPage() {
   const [lists, setLists] = useState<Checklist[]>([]);
@@ -20,6 +23,15 @@ export default function ChecklistsPage() {
   const [newTitle, setNewTitle] = useState('');
   const [chosenTemplate, setChosenTemplate] = useState<typeof CHECKLIST_TEMPLATES[number] | null>(null);
   const [celebrate, setCelebrate] = useState<string | null>(null);
+
+  const refresh = useCallback(async () => {
+    try {
+      const data = await Checklists.list();
+      setLists(data);
+    } catch {
+      toast.error('Could not load checklists');
+    }
+  }, []);
 
   useEffect(() => {
     Checklists.list()
@@ -72,6 +84,7 @@ export default function ChecklistsPage() {
       if (allDone && done) {
         setCelebrate(listId);
         setTimeout(() => setCelebrate(null), 2000);
+        playChime();
         toast.success(`🎉 ${updated.title} — all done!`);
       }
     } catch {
@@ -135,6 +148,7 @@ export default function ChecklistsPage() {
         </Button>
       }
     >
+      <PullToRefresh onRefresh={refresh}>
       {loading ? (
         <div className="grid md:grid-cols-2 gap-4">
           <SkeletonCard />
@@ -167,6 +181,8 @@ export default function ChecklistsPage() {
           ))}
         </div>
       )}
+
+      </PullToRefresh>
 
       <Modal
         open={creating}
@@ -266,8 +282,12 @@ function ChecklistCard({
         </div>
         <div className="mt-3">
           <div className="flex items-center justify-between text-xs text-ink-500 mb-1.5">
-            <span>{list.items.filter((i) => i.done).length} / {list.items.length}</span>
-            <span className="font-mono">{progress}%</span>
+            <span>
+              <NumberRoll value={list.items.filter((i) => i.done).length} /> / {list.items.length}
+            </span>
+            <span className="font-mono">
+              <NumberRoll value={progress} />%
+            </span>
           </div>
           <div
             className="h-1.5 rounded-full bg-sage-300/30 overflow-hidden"
@@ -322,13 +342,23 @@ function ChecklistCard({
                   </motion.svg>
                 )}
               </button>
-              <span
-                className={cn(
-                  'flex-1 text-sm transition-all duration-200',
-                  i.done && 'line-through text-ink-500',
-                )}
-              >
-                {i.label}
+              <span className="flex-1 text-sm relative">
+                <span
+                  className={cn(
+                    'transition-opacity duration-200',
+                    i.done && 'opacity-60 text-ink-500',
+                  )}
+                >
+                  {i.label}
+                </span>
+                <motion.span
+                  aria-hidden
+                  initial={false}
+                  animate={{ scaleX: i.done ? 1 : 0 }}
+                  transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
+                  style={{ transformOrigin: 'left' }}
+                  className="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px bg-current"
+                />
               </span>
               <button
                 onClick={() => onRemoveItem(i.id)}

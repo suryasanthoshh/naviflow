@@ -22,7 +22,7 @@ export function EmptyState({ icon, title, description, action, className }: Prop
       )}
     >
       {icon && (
-        <div className="h-16 w-16 rounded-full bg-sage-300/30 flex items-center justify-center text-sage-700 mb-4 [&>svg]:h-7 [&>svg]:w-7">
+        <div className="h-16 w-16 rounded-full bg-sage-300/30 flex items-center justify-center text-sage-700 mb-4 [&>svg]:h-7 [&>svg]:w-7 motion-safe:animate-float-y">
           {icon}
         </div>
       )}

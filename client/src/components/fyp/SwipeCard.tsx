@@ -1,8 +1,9 @@
 import { memo, useState } from 'react';
 import { motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
-import { Heart, X, Plus, Map as MapIcon } from 'lucide-react';
+import { X, Plus, Map as MapIcon } from 'lucide-react';
 import { Chip } from '@/components/ui/Chip';
 import { SmartImage } from '@/components/shared/SmartImage';
+import { SaveHeart } from '@/components/shared/SaveHeart';
 import { budgetTierToSymbol, monthBadge } from '@/lib/utils';
 import type { Destination } from '@/lib/api';
 
@@ -18,10 +19,14 @@ type Props = {
 
 function SwipeCardBase({ dest, onSave, onSkip, onAddToPlan, onOpen, onNavigate, isTop }: Props) {
   const x = useMotionValue(0);
-  const rotate = useTransform(x, [-200, 0, 200], [-12, 0, 12]);
+  const rotate = useTransform(x, [-220, 0, 220], [-15, 0, 15]);
   const likeOpacity = useTransform(x, [40, 140], [0, 1]);
   const skipOpacity = useTransform(x, [-140, -40], [1, 0]);
+  const saveTint = useTransform(x, [40, 220], [0, 0.5]);
+  const skipTint = useTransform(x, [-220, -40], [0.5, 0]);
+  const cardOpacity = useTransform(x, [-280, -100, 0, 100, 280], [0, 1, 1, 1, 0]);
   const [exiting, setExiting] = useState<'left' | 'right' | null>(null);
+  const [savePulse, setSavePulse] = useState(0);
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.x > 120) {
@@ -35,7 +40,7 @@ function SwipeCardBase({ dest, onSave, onSkip, onAddToPlan, onOpen, onNavigate, 
 
   return (
     <motion.div
-      style={{ x, rotate }}
+      style={{ x, rotate, opacity: isTop ? cardOpacity : 1 }}
       drag={isTop && !exiting ? 'x' : false}
       dragConstraints={{ left: 0, right: 0 }}
       dragElastic={0.6}
@@ -45,7 +50,7 @@ function SwipeCardBase({ dest, onSave, onSkip, onAddToPlan, onOpen, onNavigate, 
           ? { x: 600, rotate: 30, opacity: 0 }
           : exiting === 'left'
           ? { x: -600, rotate: -30, opacity: 0 }
-          : { opacity: 1 }
+          : undefined
       }
       transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
       className="absolute inset-0 select-none"
@@ -60,6 +65,20 @@ function SwipeCardBase({ dest, onSave, onSkip, onAddToPlan, onOpen, onNavigate, 
           eager={isTop}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-900/85 via-forest-900/20 to-transparent" />
+        {isTop && (
+          <>
+            <motion.div
+              aria-hidden
+              style={{ opacity: saveTint }}
+              className="absolute inset-0 bg-sage-700 mix-blend-multiply pointer-events-none"
+            />
+            <motion.div
+              aria-hidden
+              style={{ opacity: skipTint }}
+              className="absolute inset-0 bg-danger-500 mix-blend-multiply pointer-events-none"
+            />
+          </>
+        )}
 
         <motion.div
           style={{ opacity: likeOpacity }}
@@ -118,8 +137,15 @@ function SwipeCardBase({ dest, onSave, onSkip, onAddToPlan, onOpen, onNavigate, 
           <ActionButton onClick={onAddToPlan} aria-label="Add to plan" tone="neutral">
             <Plus />
           </ActionButton>
-          <ActionButton onClick={onSave} aria-label="Save" tone="primary">
-            <Heart />
+          <ActionButton
+            onClick={() => {
+              setSavePulse((p) => p + 1);
+              onSave();
+            }}
+            aria-label="Save"
+            tone="primary"
+          >
+            <SaveHeart active pulse={savePulse} size={20} />
           </ActionButton>
         </div>
       </div>

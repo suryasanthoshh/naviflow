@@ -1,4 +1,4 @@
-import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> & {
@@ -16,6 +16,18 @@ export const Input = forwardRef<HTMLInputElement, Props>(function Input(
   const autoId = useId();
   const inputId = id ?? autoId;
   const [focused, setFocused] = useState(false);
+  const [shaking, setShaking] = useState(false);
+  const prevError = useRef(error);
+
+  useEffect(() => {
+    if (error && !prevError.current) {
+      setShaking(true);
+      const t = setTimeout(() => setShaking(false), 320);
+      prevError.current = error;
+      return () => clearTimeout(t);
+    }
+    prevError.current = error;
+  }, [error]);
   const hasValue =
     (value !== undefined && value !== null && String(value).length > 0) ||
     (defaultValue !== undefined && defaultValue !== null && String(defaultValue).length > 0);
@@ -30,6 +42,7 @@ export const Input = forwardRef<HTMLInputElement, Props>(function Input(
             ? 'border-danger-500 focus-within:ring-2 focus-within:ring-danger-500/30'
             : 'border-sage-300/40 focus-within:border-sage-500 focus-within:ring-2 focus-within:ring-sage-500/30',
           'px-3.5',
+          shaking && 'motion-safe:animate-shake-x',
           className,
         )}
       >

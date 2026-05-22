@@ -13,6 +13,8 @@ import { SmartImage } from '@/components/shared/SmartImage';
 import { Trips, type Trip } from '@/lib/api';
 import { formatDateRange } from '@/lib/utils';
 import { useTripStore } from '@/store/useTripStore';
+import { NumberRoll } from '@/components/shared/NumberRoll';
+import { PullToRefresh } from '@/components/shared/PullToRefresh';
 
 export default function Journeys() {
   const navigate = useNavigate();
@@ -76,20 +78,28 @@ export default function Journeys() {
         </Button>
       }
     >
+      <PullToRefresh onRefresh={() => refresh().then(() => undefined)}>
       {insight && (
         <Card className="mb-6 flex flex-wrap gap-6 items-center">
           <div>
             <p className="text-xs uppercase tracking-widest text-ink-500">Trips planned</p>
-            <p className="font-serif text-3xl">{insight.planned}</p>
+            <p className="font-serif text-3xl">
+              <NumberRoll value={insight.planned} />
+            </p>
           </div>
           <div>
             <p className="text-xs uppercase tracking-widest text-ink-500">Completed</p>
-            <p className="font-serif text-3xl">{insight.completed}</p>
+            <p className="font-serif text-3xl">
+              <NumberRoll value={insight.completed} />
+            </p>
           </div>
           {insight.avg && (
             <div>
               <p className="text-xs uppercase tracking-widest text-ink-500">Avg rating</p>
-              <p className="font-serif text-3xl">{insight.avg}<span className="text-base font-sans">/5</span></p>
+              <p className="font-serif text-3xl">
+                <NumberRoll value={Number(insight.avg)} format={(n) => n.toFixed(1)} />
+                <span className="text-base font-sans">/5</span>
+              </p>
             </div>
           )}
         </Card>
@@ -128,15 +138,18 @@ export default function Journeys() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.04, duration: 0.3 }}
             >
-              <Card padded={false} className="overflow-hidden grid md:grid-cols-[180px_1fr]">
+              <Card padded={false} className="group overflow-hidden grid md:grid-cols-[180px_1fr]">
                 {t.coverImage && (
-                  <div className="relative h-40 md:h-full">
-                    <SmartImage
-                      src={t.coverImage}
-                      alt={t.title}
-                      fallbackSeed={t.id}
-                      containerClassName="absolute inset-0"
-                    />
+                  <div className="relative h-40 md:h-full overflow-hidden">
+                    <div className="absolute inset-0 transition-transform duration-300 ease-out group-hover:scale-105">
+                      <SmartImage
+                        src={t.coverImage}
+                        alt={t.title}
+                        fallbackSeed={t.id}
+                        containerClassName="h-full w-full"
+                      />
+                    </div>
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-900/40 via-forest-900/0 to-transparent opacity-50 group-hover:opacity-80 transition-opacity duration-300" />
                   </div>
                 )}
                 <div className="p-5 flex flex-col gap-3">
@@ -183,6 +196,7 @@ export default function Journeys() {
           ))}
         </div>
       )}
+      </PullToRefresh>
     </PageWrapper>
   );
 }

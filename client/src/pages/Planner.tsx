@@ -10,7 +10,27 @@ import {
   Info as InfoIcon,
   Lightbulb,
   X,
+  GripVertical,
 } from 'lucide-react';
+import {
+  DndContext,
+  DragOverlay,
+  PointerSensor,
+  KeyboardSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+  type DragStartEvent,
+} from '@dnd-kit/core';
+import {
+  SortableContext,
+  useSortable,
+  arrayMove,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 import { toast } from 'sonner';
 import { PageWrapper } from '@/components/shared/PageWrapper';
 import { Button } from '@/components/ui/Button';
@@ -281,6 +301,33 @@ export default function Planner() {
 
   const visibleTips = tips.filter((t) => !dismissedTips.has(t.id));
 
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
+  const [activeDayId, setActiveDayId] = useState<string | null>(null);
+  const activeDay = useMemo(
+    () => itinerary.find((d) => d.id === activeDayId) ?? null,
+    [activeDayId, itinerary],
+  );
+
+  const onDragStart = useCallback((e: DragStartEvent) => {
+    setActiveDayId(String(e.active.id));
+  }, []);
+
+  const onDragEnd = useCallback((e: DragEndEvent) => {
+    setActiveDayId(null);
+    const { active, over } = e;
+    if (!over || active.id === over.id) return;
+    setItinerary((days) => {
+      const oldIndex = days.findIndex((d) => d.id === active.id);
+      const newIndex = days.findIndex((d) => d.id === over.id);
+      if (oldIndex < 0 || newIndex < 0) return days;
+      const moved = arrayMove(days, oldIndex, newIndex);
+      return moved.map((d, i) => ({ ...d, label: `Day ${i + 1}` }));
+    });
+  }, []);
+
   return (
     <PageWrapper bare>
       <div className="grid lg:grid-cols-[440px_1fr] gap-0 lg:gap-6 px-0 lg:px-8 lg:py-8 max-w-6xl mx-auto">
@@ -445,22 +492,48 @@ export default function Planner() {
           ) : itinerary.length === 0 && generating ? (
             <ItinerarySkeleton days={builder.days} />
           ) : (
-            <motion.div
-              key={itinerary.map((d) => d.id).join('|')}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.2 }}
-              className="space-y-3"
+            <DndContext
+              sensors={sensors}
+              collisionDetection={closestCenter}
+              onDragStart={onDragStart}
+              onDragEnd={onDragEnd}
+              onDragCancel={() => setActiveDayId(null)}
             >
-              {itinerary.map((day) => (
-                <DayCard
-                  key={day.id}
-                  day={day}
-                  onEditSlot={(blockIndex, time) => setEditingSlot({ dayId: day.id, blockIndex, time })}
-                  onClearSlot={(blockIndex, time) => clearBlock(day.id, blockIndex, time)}
-                />
-              ))}
-            </motion.div>
+              <SortableContext items={itinerary.map((d) => d.id)} strategy={verticalListSortingStrategy}>
+                <motion.div
+                  key={itinerary.map((d) => d.id).join('|')}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.2 }}
+                  className="space-y-3"
+                >
+                  {itinerary.map((day) => (
+                    <SortableDayCard
+                      key={day.id}
+                      day={day}
+                      onEditSlot={(blockIndex, time) => setEditingSlot({ dayId: day.id, blockIndex, time })}
+                      onClearSlot={(blockIndex, time) => clearBlock(day.id, blockIndex, time)}
+                    />
+                  ))}
+                </motion.div>
+              </SortableContext>
+              <DragOverlay dropAnimation={{ duration: 220, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' }}>
+                {activeDay && (
+                  <div className="rotate-[2deg] shadow-lift">
+                    <DayCard
+                      day={activeDay}
+                      onEditSlot={() => {}}
+                      onClearSlot={() => {}}
+                      dragHandle={
+                        <span className="text-ink-500/70 inline-flex">
+                          <GripVertical className="h-4 w-4" />
+                        </span>
+                      }
+                    />
+                  </div>
+                )}
+              </DragOverlay>
+            </DndContext>
           )}
         </section>
       </div>
@@ -529,12 +602,23 @@ type DayCardProps = {
   day: ItineraryDay;
   onEditSlot: (blockIndex: number, time: ItineraryBlock['time']) => void;
   onClearSlot: (blockIndex: number, time: ItineraryBlock['time']) => void;
+  dragHandle?: React.ReactNode;
+  isDropTarget?: boolean;
 };
 
-const DayCard = memo(function DayCard({ day, onEditSlot, onClearSlot }: DayCardProps) {
+const DayCard = memo(function DayCard({ day, onEditSlot, onClearSlot, dragHandle, isDropTarget }: DayCardProps) {
   return (
-    <Card padded={false} className="p-5">
-      <header className="font-serif text-xl text-forest-900 dark:text-cream-50 mb-3">{day.label}</header>
+    <Card
+      padded={false}
+      className={cn(
+        'p-5 transition-shadow duration-200',
+        isDropTarget && 'ring-2 ring-sage-500/60 shadow-[0_0_24px_-4px_rgba(143,175,110,0.45)]',
+      )}
+    >
+      <header className="font-serif text-xl text-forest-900 dark:text-cream-50 mb-3 flex items-center gap-2">
+        {dragHandle}
+        <span>{day.label}</span>
+      </header>
       <div className="space-y-1.5">
         {day.blocks.map((b, i) => (
           <div
@@ -571,7 +655,55 @@ const DayCard = memo(function DayCard({ day, onEditSlot, onClearSlot }: DayCardP
       </div>
     </Card>
   );
-}, (a, b) => a.day === b.day);
+}, (a, b) => a.day === b.day && a.isDropTarget === b.isDropTarget && a.dragHandle === b.dragHandle);
+
+function SortableDayCard({
+  day,
+  onEditSlot,
+  onClearSlot,
+}: {
+  day: ItineraryDay;
+  onEditSlot: (blockIndex: number, time: ItineraryBlock['time']) => void;
+  onClearSlot: (blockIndex: number, time: ItineraryBlock['time']) => void;
+}) {
+  const {
+    setNodeRef,
+    attributes,
+    listeners,
+    transform,
+    transition,
+    isDragging,
+    isOver,
+  } = useSortable({ id: day.id });
+
+  const style: React.CSSProperties = {
+    transform: CSS.Transform.toString(transform),
+    transition: transition ?? 'transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+    opacity: isDragging ? 0 : 1,
+  };
+
+  return (
+    <div ref={setNodeRef} style={style}>
+      <DayCard
+        day={day}
+        onEditSlot={onEditSlot}
+        onClearSlot={onClearSlot}
+        isDropTarget={isOver && !isDragging}
+        dragHandle={
+          <button
+            type="button"
+            {...attributes}
+            {...listeners}
+            aria-label={`Reorder ${day.label}`}
+            className="h-7 w-7 rounded-md inline-flex items-center justify-center text-ink-500 hover:bg-mist-100 dark:hover:bg-forest-700/40 cursor-grab active:cursor-grabbing touch-none transition-colors"
+          >
+            <GripVertical className="h-4 w-4" />
+          </button>
+        }
+      />
+    </div>
+  );
+}
 
 function ItinerarySkeleton({ days }: { days: number }) {
   return (

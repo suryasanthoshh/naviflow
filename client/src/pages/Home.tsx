@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Sparkles, RotateCcw } from 'lucide-react';
@@ -9,6 +9,7 @@ import { CardStack } from '@/components/fyp/CardStack';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { Button } from '@/components/ui/Button';
+import { PullToRefresh } from '@/components/shared/PullToRefresh';
 import { Assistant, Memory, Trips, type Destination } from '@/lib/api';
 import { useMemoryStore } from '@/store/useMemoryStore';
 import { usePreferencesStore } from '@/store/usePreferencesStore';
@@ -37,6 +38,15 @@ export default function Home() {
     }),
     [userVibes, filters, memorySkipped],
   );
+
+  const loadFeed = useCallback(async () => {
+    try {
+      const data = await Assistant.feed(requestParams);
+      setItems(data);
+    } catch {
+      toast.error('Could not load your feed');
+    }
+  }, [requestParams]);
 
   useEffect(() => {
     let cancelled = false;
@@ -107,6 +117,7 @@ export default function Home() {
 
   return (
     <PageWrapper bare>
+      <PullToRefresh onRefresh={loadFeed}>
       <div className="px-4 md:px-8 py-5 max-w-3xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -158,6 +169,7 @@ export default function Home() {
           />
         )}
       </div>
+      </PullToRefresh>
     </PageWrapper>
   );
 }

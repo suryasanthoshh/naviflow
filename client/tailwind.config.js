@@ -55,11 +55,22 @@ export default {
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
         },
+        'float-y': {
+          '0%, 100%': { transform: 'translateY(-2px)' },
+          '50%': { transform: 'translateY(2px)' },
+        },
+        'shake-x': {
+          '0%, 100%': { transform: 'translateX(0)' },
+          '20%, 60%': { transform: 'translateX(-4px)' },
+          '40%, 80%': { transform: 'translateX(4px)' },
+        },
       },
       animation: {
         'fade-in': 'fade-in 300ms cubic-bezier(0.4, 0, 0.2, 1)',
         'slide-down': 'slide-down 150ms cubic-bezier(0.4, 0, 0.2, 1)',
         'shimmer': 'shimmer 1.6s linear infinite',
+        'float-y': 'float-y 3s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+        'shake-x': 'shake-x 320ms cubic-bezier(0.4, 0, 0.2, 1)',
       },
     },
   },

@@ -12,6 +12,7 @@ import { EmptyState } from '@/components/shared/EmptyState';
 import { Expenses, type Expense, type Trip } from '@/lib/api';
 import { useTripStore } from '@/store/useTripStore';
 import { cn, formatCurrency } from '@/lib/utils';
+import { NumberRoll } from '@/components/shared/NumberRoll';
 
 const CATEGORIES: Array<{ key: Expense['category']; label: string; color: string }> = [
   { key: 'food', label: 'Food', color: '#D4A84B' },
@@ -203,7 +204,10 @@ export default function BudgetPage() {
               <div className="mt-5">
                 <p className="text-xs uppercase tracking-widest text-ink-500">Total spend</p>
                 <p className="font-serif text-4xl mt-1">
-                  {formatCurrency(totals.sum, expenses[0]?.currency ?? 'USD')}
+                  <NumberRoll
+                    value={totals.sum}
+                    format={(n) => formatCurrency(n, expenses[0]?.currency ?? 'USD')}
+                  />
                 </p>
               </div>
             </Card>
