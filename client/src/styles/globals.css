@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: #FDF6E3;
+  color: #2A3622;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background: #1B221A;
+  color: #E6E2D2;
+}
+
+/* Default focus ring — sage */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(143, 175, 110, 0.4);
+  border-radius: 4px;
+}
+
+/* Hide native scrollbars on swipeable surfaces but keep functionality */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Subtle skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, rgba(195, 212, 160, 0.12) 0%, rgba(195, 212, 160, 0.28) 50%, rgba(195, 212, 160, 0.12) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* iOS safe-area helpers */
+.pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
