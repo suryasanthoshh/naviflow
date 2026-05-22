@@ -269,12 +269,19 @@ function ChecklistCard({
             <span>{list.items.filter((i) => i.done).length} / {list.items.length}</span>
             <span className="font-mono">{progress}%</span>
           </div>
-          <div className="h-1.5 rounded-full bg-sage-300/30 overflow-hidden">
+          <div
+            className="h-1.5 rounded-full bg-sage-300/30 overflow-hidden"
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+          >
             <motion.div
               initial={false}
-              animate={{ width: `${progress}%` }}
+              animate={{ scaleX: progress / 100 }}
               transition={{ duration: 0.4, ease: [0.34, 1.56, 0.64, 1] }}
-              className="h-full bg-sage-700"
+              style={{ transformOrigin: 'left' }}
+              className="h-full w-full bg-sage-700"
             />
           </div>
         </div>

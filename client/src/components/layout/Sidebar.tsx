@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { Compass, Sparkles, Map, CheckSquare, Clock, Wallet, Settings as SettingsIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { preloadRoute } from '@/lib/routes';
 
 const nav = [
   { to: '/', label: 'Discover', icon: Compass },
@@ -24,6 +25,8 @@ export function Sidebar() {
             key={to}
             to={to}
             end={to === '/'}
+            onMouseEnter={() => preloadRoute(to)}
+            onFocus={() => preloadRoute(to)}
             className={({ isActive }) =>
               cn(
                 'flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200',
@@ -40,6 +43,8 @@ export function Sidebar() {
       </nav>
       <NavLink
         to="/settings"
+        onMouseEnter={() => preloadRoute('/settings')}
+        onFocus={() => preloadRoute('/settings')}
         className={({ isActive }) =>
           cn(
             'mx-3 mb-4 flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200',

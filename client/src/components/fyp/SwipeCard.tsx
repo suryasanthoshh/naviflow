@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { motion, useMotionValue, useTransform, type PanInfo } from 'framer-motion';
 import { Heart, X, Plus, Map as MapIcon } from 'lucide-react';
 import { Chip } from '@/components/ui/Chip';
@@ -16,7 +16,7 @@ type Props = {
   isTop?: boolean;
 };
 
-export function SwipeCard({ dest, onSave, onSkip, onAddToPlan, onOpen, onNavigate, isTop }: Props) {
+function SwipeCardBase({ dest, onSave, onSkip, onAddToPlan, onOpen, onNavigate, isTop }: Props) {
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-200, 0, 200], [-12, 0, 12]);
   const likeOpacity = useTransform(x, [40, 140], [0, 1]);
@@ -57,6 +57,7 @@ export function SwipeCard({ dest, onSave, onSkip, onAddToPlan, onOpen, onNavigat
           fallbackSeed={dest.id}
           containerClassName="absolute inset-0"
           className="h-full w-full"
+          eager={isTop}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-900/85 via-forest-900/20 to-transparent" />
 
@@ -125,6 +126,8 @@ export function SwipeCard({ dest, onSave, onSkip, onAddToPlan, onOpen, onNavigat
     </motion.div>
   );
 }
+
+export const SwipeCard = memo(SwipeCardBase, (a, b) => a.dest.id === b.dest.id && a.isTop === b.isTop);
 
 function ActionButton({
   onClick,

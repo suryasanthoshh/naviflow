@@ -9,7 +9,7 @@ import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { Skeleton, SkeletonText } from '@/components/ui/Skeleton';
 import { SmartImage } from '@/components/shared/SmartImage';
-import { Destinations, Trips, type Destination, Memory } from '@/lib/api';
+import { Assistant, Destinations, Trips, type Destination, Memory } from '@/lib/api';
 import { useMemoryStore } from '@/store/useMemoryStore';
 import { useTripStore } from '@/store/useTripStore';
 import { mapLinks } from '@/lib/mapLinks';
@@ -36,7 +36,7 @@ export default function DestinationPage() {
       .then((d) => {
         setDest(d);
         Memory.event('viewed', d.id).catch(() => {});
-        Destinations.feed({ vibes: d.vibes, region: d.region, exclude: [d.id] })
+        Assistant.related(d.id)
           .then((items) => setRelated(items.slice(0, 6)))
           .catch(() => {});
       })
@@ -92,6 +92,7 @@ export default function DestinationPage() {
             alt={dest.name}
             fallbackSeed={dest.id}
             containerClassName="h-full w-full"
+            eager
           />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-forest-900/80 via-forest-900/20 to-transparent" />

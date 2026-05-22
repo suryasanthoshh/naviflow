@@ -3,6 +3,7 @@ import { Search, Heart, Sparkles } from 'lucide-react';
 import { Avatar } from '@/components/ui/Avatar';
 import { useUserStore } from '@/store/useUserStore';
 import { useMemoryStore } from '@/store/useMemoryStore';
+import { preloadRoute } from '@/lib/routes';
 
 export function TopBar() {
   const name = useUserStore((s) => s.name);
@@ -30,6 +31,8 @@ export function TopBar() {
         <div className="flex-1" />
         <Link
           to="/navigate"
+          onMouseEnter={() => preloadRoute('/navigate')}
+          onFocus={() => preloadRoute('/navigate')}
           className="h-10 w-10 inline-flex items-center justify-center rounded-full text-forest-700 dark:text-cream-50/80 hover:bg-mist-100 dark:hover:bg-forest-700/60 transition-colors"
           aria-label="Search places (Cmd+K)"
         >
@@ -37,6 +40,8 @@ export function TopBar() {
         </Link>
         <Link
           to="/journeys"
+          onMouseEnter={() => preloadRoute('/journeys')}
+          onFocus={() => preloadRoute('/journeys')}
           className="h-10 w-10 inline-flex items-center justify-center rounded-full text-forest-700 dark:text-cream-50/80 hover:bg-mist-100 dark:hover:bg-forest-700/60 transition-colors relative"
           aria-label="Saved"
         >
@@ -49,12 +54,20 @@ export function TopBar() {
         </Link>
         <Link
           to="/planner"
+          onMouseEnter={() => preloadRoute('/planner')}
+          onFocus={() => preloadRoute('/planner')}
           className="hidden sm:inline-flex h-10 px-4 items-center gap-2 rounded-full bg-sage-700 text-cream-50 text-sm font-medium hover:bg-sage-900 transition-colors shadow-soft active:scale-[0.97]"
         >
           <Sparkles className="h-3.5 w-3.5" />
           New trip
         </Link>
-        <Link to="/settings" aria-label="Settings" className="active:scale-95 transition-transform">
+        <Link
+          to="/settings"
+          aria-label="Settings"
+          onMouseEnter={() => preloadRoute('/settings')}
+          onFocus={() => preloadRoute('/settings')}
+          className="active:scale-95 transition-transform"
+        >
           <Avatar name={name} size="sm" />
         </Link>
       </div>

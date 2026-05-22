@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ramadan-window",
+    "trigger": { "region": "Middle East", "months": ["Mar", "Apr"] },
+    "message": "Your trip overlaps Ramadan. Many restaurants close during daylight; plan iftar dinners and keep snacks for the day.",
+    "severity": "info"
+  },
+  {
+    "id": "friday-mornings",
+    "trigger": { "countries": ["UAE", "Saudi Arabia", "Qatar", "Kuwait", "Bahrain", "Oman"] },
+    "message": "Friday mornings are quiet across the Gulf — most shops open after 2pm. Great window for beach time or a slow brunch.",
+    "severity": "info"
+  },
+  {
+    "id": "gulf-summer-heat",
+    "trigger": { "region": "Middle East", "months": ["Jun", "Jul", "Aug"] },
+    "message": "Daytime highs hit 45°C+ in the Gulf. Front-load mornings, retreat indoors midday, and shift outdoor plans to after sunset.",
+    "severity": "warning"
+  },
+  {
+    "id": "india-monsoon",
+    "trigger": { "country": "India", "months": ["Jun", "Jul", "Aug", "Sep"] },
+    "message": "You're hitting monsoon — heavy rain is likely most days. Pack waterproofs and have indoor backups.",
+    "severity": "warning"
+  },
+  {
+    "id": "india-shoulder",
+    "trigger": { "country": "India", "months": ["Oct", "Nov", "Feb", "Mar"] },
+    "message": "Shoulder season in India — cooler temps and lighter crowds. Book popular sites a day or two in advance.",
+    "severity": "tip"
+  },
+  {
+    "id": "himalayan-winter",
+    "trigger": { "destinationIds": ["leh-ladakh", "manali", "shimla", "kashmir"], "months": ["Dec", "Jan", "Feb"] },
+    "message": "Heavy snow can close mountain passes. Confirm road access before you commit, and pack genuine cold-weather gear.",
+    "severity": "warning"
+  },
+  {
+    "id": "kerala-monsoon-ayurveda",
+    "trigger": { "destinationIds": ["kerala", "munnar"], "months": ["Jun", "Jul", "Aug"] },
+    "message": "Monsoon is the traditional Ayurveda season in Kerala — clinics run their best treatments now, even though touring outdoors is hard.",
+    "severity": "tip"
+  },
+  {
+    "id": "luxury-burj-tip",
+    "trigger": { "destinationId": "dubai", "budgetTier": 3 },
+    "message": "Pro tip: book Burj Al Arab afternoon tea instead of a night's stay — same iconic vibe at a fraction of the cost.",
+    "severity": "tip"
+  },
+  {
+    "id": "budget-souks",
+    "trigger": { "countries": ["UAE", "Saudi Arabia", "Oman", "Qatar"], "budgetTier": 1 },
+    "message": "Souks beat malls for value — spices, fabrics, perfume, gold. Bargain politely; the first price is rarely the real one.",
+    "severity": "tip"
+  },
+  {
+    "id": "modest-dress",
+    "trigger": { "countries": ["Saudi Arabia", "UAE", "Qatar", "Kuwait", "Oman", "Bahrain"] },
+    "message": "Modest dress (shoulders and knees covered) is expected in malls, mosques, and most public spaces. Pack a light scarf.",
+    "severity": "info"
+  },
+  {
+    "id": "alcohol-rules",
+    "trigger": { "countries": ["Saudi Arabia"] },
+    "message": "Saudi Arabia is dry — no alcohol anywhere, including hotels. Plan around it; mocktail scenes are surprisingly good.",
+    "severity": "info"
+  },
+  {
+    "id": "oman-coastal-window",
+    "trigger": { "country": "Oman", "months": ["Nov", "Dec", "Jan", "Feb", "Mar"] },
+    "message": "Prime window for Oman's coast — 25-30°C, calm seas, turtle hatchings on the east coast some weeks.",
+    "severity": "tip"
+  },
+  {
+    "id": "petra-early-start",
+    "trigger": { "destinationId": "petra" },
+    "message": "Enter Petra at 6am if you can — the Treasury lights up first, the canyon stays cool, and the crowd doesn't arrive until 10.",
+    "severity": "tip"
+  },
+  {
+    "id": "alula-night-skies",
+    "trigger": { "destinationId": "alula" },
+    "message": "AlUla's dark-sky reserve is the highlight after dusk. Block a night for stargazing and skip a late dinner.",
+    "severity": "tip"
+  },
+  {
+    "id": "long-trip-laundry",
+    "trigger": { "minDays": 8 },
+    "message": "Trips over a week pay off with laundry sheets and a quick hotel-wash plan around day 4-5 — half the bag, double the rotation.",
+    "severity": "tip"
+  }
+]

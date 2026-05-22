@@ -50,6 +50,32 @@ export type ItineraryBlock = {
   title: string;
   notes?: string;
   placeId?: string;
+  experienceId?: string | null;
+  category?: string;
+};
+
+export type Experience = {
+  id: string;
+  name: string;
+  category: string;
+  vibes: string[];
+  duration: number;
+  timeOfDay: Array<'morning' | 'afternoon' | 'evening'>;
+  budgetTier: 1 | 2 | 3;
+  indoor: boolean;
+  tags: string[];
+};
+
+export type PlanningTip = {
+  id: string;
+  message: string;
+  severity: 'info' | 'warning' | 'tip';
+};
+
+export type PackingItem = {
+  name: string;
+  category: 'essentials' | 'clothing' | 'weather' | 'cultural' | 'gear' | 'extras';
+  checked: boolean;
 };
 
 export type ItineraryDay = {
@@ -103,17 +129,6 @@ export type Expense = {
 
 export const Destinations = {
   list: () => api.get<Destination[]>('/destinations').then((r) => r.data),
-  feed: (params: { vibes?: string[]; region?: string; budget?: number; exclude?: string[] }) =>
-    api
-      .get<Destination[]>('/destinations/feed', {
-        params: {
-          vibes: params.vibes?.join(','),
-          region: params.region,
-          budget: params.budget,
-          exclude: params.exclude?.join(','),
-        },
-      })
-      .then((r) => r.data),
   get: (id: string) => api.get<Destination>(`/destinations/${id}`).then((r) => r.data),
 };
 
@@ -160,6 +175,59 @@ export const Preferences = {
   wipe: () => api.post('/preferences/wipe').then(() => true),
 };
 
-export const AIStatus = {
-  check: () => api.get<{ enabled: boolean }>('/ai/status').then((r) => r.data),
+export const Assistant = {
+  feed: (params: {
+    vibes?: string[];
+    region?: string;
+    budget?: number;
+    exclude?: string[];
+    limit?: number;
+  }) =>
+    api
+      .get<Destination[]>('/assistant/feed', {
+        params: {
+          vibes: params.vibes?.join(','),
+          region: params.region,
+          budget: params.budget,
+          exclude: params.exclude?.join(','),
+          limit: params.limit,
+        },
+      })
+      .then((r) => r.data),
+  itinerary: (body: {
+    destinationId: string;
+    days: number;
+    vibes?: string[];
+    budgetTier?: 1 | 2 | 3;
+    shuffleSeed?: number;
+  }) =>
+    api
+      .post<{ itinerary: ItineraryDay[]; pool: Experience[] }>('/assistant/itinerary', body)
+      .then((r) => r.data),
+  tips: (params: {
+    destinationId?: string;
+    startDate?: string | null;
+    days?: number;
+    budgetTier?: 1 | 2 | 3;
+  }) =>
+    api
+      .get<PlanningTip[]>('/assistant/tips', {
+        params: {
+          destinationId: params.destinationId,
+          startDate: params.startDate ?? undefined,
+          days: params.days,
+          budgetTier: params.budgetTier,
+        },
+      })
+      .then((r) => r.data),
+  related: (id: string) =>
+    api.get<Destination[]>(`/assistant/related/${id}`).then((r) => r.data),
+  packing: (body: { destinationId: string; startDate: string | null; days: number; vibes: string[] }) =>
+    api.post<PackingItem[]>('/assistant/packing', body).then((r) => r.data),
+  recap: (body: {
+    itinerary: ItineraryDay[];
+    destinationIds?: string[];
+    startDate?: string | null;
+    days?: number;
+  }) => api.post<{ recap: string }>('/assistant/recap', body).then((r) => r.data),
 };

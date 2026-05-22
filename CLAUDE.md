@@ -6,7 +6,7 @@
 
 ## 🎯 Project Identity
 
-You are building **Wanderly** — a production-grade AI travel companion for the Middle East and India. Every change must uphold "shipped consumer product" quality. Think Airbnb × Linear × Notion polish.
+You are building **Wanderly** — a production-grade travel companion for the Middle East and India. The assistant engine is rule-based and runs in-process (no external LLM, no API keys); the app must work end-to-end with zero environment variables. Every change must uphold "shipped consumer product" quality. Think Airbnb × Linear × Notion polish.
 
 ---
 
@@ -113,32 +113,30 @@ warning: { 500: '#D4A84B' }   // warm amber
 
 ---
 
-## 🤖 AI Integration Rules
+## 🤖 Assistant Engine Rules
 
-- All Claude calls go through `server/src/services/claudeService.ts` — never call from client
-- Always inject user memory profile into system prompt
-- Stream responses via SSE (`/api/ai/chat`), render token-by-token on client with subtle cursor blink
-- Retry once on failure with exponential backoff (1s, 2s)
-- If API key missing, show friendly "AI features need an API key — see README" empty state, don't crash
-- Cache identical prompts for 5 minutes (in-memory LRU)
-- Log every AI interaction to `memory_events` for learning
+- All assistant logic lives in `server/src/services/assistantService.ts`. Routes under `/api/assistant/*` are thin wrappers.
+- Every function is **synchronous and deterministic** — no network, no streaming, no SSE. Itinerary generation must return in under 100ms.
+- Always read the user's memory profile (`buildMemoryProfile()`) before scoring — saves, swipes, and visits are the personalization signal.
+- Add new behavior by extending the curated data files (`server/src/data/experiences.json`, `tips.json`) before adding code. Data > rules > code.
+- When you write a new rule, write it so an LLM could later replicate the output shape — keep return types stable. The rule-based engine is the permanent fallback when AI lands later (see README "Future: adding AI").
+- Never import the assistant service from client code. The contract is the HTTP route.
 
 ---
 
 ## 🧠 Memory Profile Schema
 
-Inject this into every Claude system prompt:
+`buildMemoryProfile()` in `server/src/services/memoryService.ts` returns:
+
 ```
-USER PROFILE:
-- Home region: {region}
-- Budget tier: {tier}
-- Preferred vibes: {vibes}
-- Past destinations: {top 5 visited}
-- Saved destinations: {top 10 saved}
-- Skipped vibes: {top 3 swiped-left vibes}
-- Avg trip length: {days}
-- Current trip context: {if planning}
+{
+  homeRegion, budgetTier, vibes,
+  topSaved, topVisited, skippedVibes,
+  recentlyViewed, totalTripsPlanned
+}
 ```
+
+Use it directly in any new assistant function. The schema is the integration contract — keep it stable.
 
 ---
 

@@ -1,65 +1,114 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Send, Sparkles, Save, Plus, AlertCircle, Trash2 } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import {
+  Save,
+  Sparkles,
+  RefreshCw,
+  Pencil,
+  AlertTriangle,
+  Info as InfoIcon,
+  Lightbulb,
+  X,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { PageWrapper } from '@/components/shared/PageWrapper';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
+import { Chip } from '@/components/ui/Chip';
 import { EmptyState } from '@/components/shared/EmptyState';
-import { AIStatus, Trips, type ItineraryDay, type Trip } from '@/lib/api';
-import { streamClaudeChat, type ChatMessage } from '@/lib/claude';
+import {
+  Assistant,
+  Destinations,
+  Trips,
+  type Destination,
+  type Experience,
+  type ItineraryBlock,
+  type ItineraryDay,
+  type PlanningTip,
+  type Trip,
+} from '@/lib/api';
 import { useTripStore } from '@/store/useTripStore';
-import { cn, uid } from '@/lib/utils';
-import {
-  DndContext,
-  PointerSensor,
-  closestCenter,
-  useSensor,
-  useSensors,
-  type DragEndEvent,
-} from '@dnd-kit/core';
-import {
-  SortableContext,
-  useSortable,
-  arrayMove,
-  verticalListSortingStrategy,
-} from '@dnd-kit/sortable';
-import { CSS } from '@dnd-kit/utilities';
+import { cn } from '@/lib/utils';
 
-const SUGGEST_PROMPTS = [
-  '5 days in Oman — coastal + desert',
-  'Family trip to Jaipur on a mid-range budget',
-  'Quick weekend in Dubai with toddlers',
-  'Solo spiritual trip through Varanasi & Rishikesh',
-  '10 days hopping between AlUla and Petra',
+const VIBE_CATALOG = [
+  'Cultural',
+  'Heritage',
+  'Adventure',
+  'Nature',
+  'Beach',
+  'Coastal',
+  'Food',
+  'Luxury',
+  'Budget',
+  'Family',
+  'Romantic',
+  'Spiritual',
+  'Off-beat',
+  'Nightlife',
+  'Wellness',
 ];
+
+const TRAVELER_TYPES: Array<{ id: BuilderState['travelers']; label: string }> = [
+  { id: 'solo', label: 'Solo' },
+  { id: 'couple', label: 'Couple' },
+  { id: 'family', label: 'Family' },
+  { id: 'group', label: 'Group' },
+];
+
+const BUDGET_TIERS: Array<{ value: 1 | 2 | 3; label: string; sub: string }> = [
+  { value: 1, label: 'Budget', sub: 'Hostels, street food, public transit' },
+  { value: 2, label: 'Mid-range', sub: '3-4★ hotels, sit-down dining' },
+  { value: 3, label: 'Luxury', sub: 'Resorts, private guides, indulgent' },
+];
+
+type BuilderState = {
+  destinationId: string | null;
+  destinationQuery: string;
+  days: number;
+  vibes: string[];
+  budgetTier: 1 | 2 | 3;
+  travelers: 'solo' | 'couple' | 'family' | 'group';
+  startDate: string;
+};
+
+const defaultBuilder = (seed?: Partial<BuilderState>): BuilderState => ({
+  destinationId: null,
+  destinationQuery: '',
+  days: 5,
+  vibes: [],
+  budgetTier: 2,
+  travelers: 'couple',
+  startDate: '',
+  ...seed,
+});
 
 export default function Planner() {
   const { tripId } = useParams();
   const navigate = useNavigate();
+
+  const [destinations, setDestinations] = useState<Destination[]>([]);
   const [trip, setTrip] = useState<Trip | null>(null);
-  const [itinerary, setItinerary] = useState<ItineraryDay[]>([]);
   const [title, setTitle] = useState('New trip');
-  const [aiEnabled, setAiEnabled] = useState<boolean | null>(null);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      role: 'assistant',
-      content:
-        "I'm your Wanderly co-pilot. Tell me where you want to go, when, and for how long — I'll draft a day-by-day plan and keep refining as we chat.",
-    },
-  ]);
-  const [draft, setDraft] = useState('');
-  const [streaming, setStreaming] = useState(false);
-  const [streamingText, setStreamingText] = useState('');
-  const abortRef = useRef<AbortController | null>(null);
-  const chatScrollRef = useRef<HTMLDivElement | null>(null);
+  const [builder, setBuilder] = useState<BuilderState>(defaultBuilder());
+  const [itinerary, setItinerary] = useState<ItineraryDay[]>([]);
+  const [pool, setPool] = useState<Experience[]>([]);
+  const [tips, setTips] = useState<PlanningTip[]>([]);
+  const [dismissedTips, setDismissedTips] = useState<Set<string>>(new Set());
+  const [editingSlot, setEditingSlot] = useState<
+    { dayId: string; blockIndex: number; time: ItineraryBlock['time'] } | null
+  >(null);
+  const [generating, setGenerating] = useState(false);
+  const [shuffleSeed, setShuffleSeed] = useState<number | undefined>();
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const addTripToStore = useTripStore((s) => s.add);
   const updateTripInStore = useTripStore((s) => s.update);
 
+  // ── Load destinations + (optionally) trip ─────────────────────────────────
   useEffect(() => {
-    AIStatus.check().then((s) => setAiEnabled(s.enabled)).catch(() => setAiEnabled(false));
+    Destinations.list().then(setDestinations).catch(() => toast.error('Could not load destinations'));
   }, []);
 
   useEffect(() => {
@@ -67,127 +116,160 @@ export default function Planner() {
       setTrip(null);
       setItinerary([]);
       setTitle('New trip');
+      setBuilder(defaultBuilder());
       return;
     }
     Trips.get(tripId)
       .then((t) => {
         setTrip(t);
-        setItinerary(t.itinerary ?? []);
         setTitle(t.title);
+        const dayCount = t.itinerary?.length || 5;
+        setBuilder((b) => ({
+          ...b,
+          destinationId: t.destinationId,
+          days: dayCount,
+          startDate: t.startDate ?? '',
+        }));
+        setItinerary(t.itinerary ?? []);
       })
       .catch(() => toast.error('Could not load trip'));
   }, [tripId]);
 
+  // ── Auto-regenerate itinerary when the form changes ───────────────────────
+  const regenerate = useCallback(
+    async (opts: { reshuffle?: boolean } = {}) => {
+      if (!builder.destinationId) return;
+      setGenerating(true);
+      const seed = opts.reshuffle ? Math.floor(Math.random() * 1_000_000) : shuffleSeed;
+      if (opts.reshuffle) setShuffleSeed(seed);
+      try {
+        const result = await Assistant.itinerary({
+          destinationId: builder.destinationId,
+          days: builder.days,
+          vibes: builder.vibes,
+          budgetTier: builder.budgetTier,
+          shuffleSeed: seed,
+        });
+        setItinerary(result.itinerary);
+        setPool(result.pool);
+      } catch {
+        toast.error('Could not build itinerary');
+      } finally {
+        setGenerating(false);
+      }
+    },
+    [builder.destinationId, builder.days, builder.vibes, builder.budgetTier, shuffleSeed],
+  );
+
   useEffect(() => {
-    chatScrollRef.current?.scrollTo({ top: chatScrollRef.current.scrollHeight, behavior: 'smooth' });
-  }, [messages, streamingText]);
+    if (!builder.destinationId) return;
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+    debounceRef.current = setTimeout(() => regenerate(), 200);
+    return () => {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+    };
+  }, [builder.destinationId, builder.days, builder.vibes, builder.budgetTier, regenerate]);
 
-  const send = async (text: string) => {
-    if (!text.trim() || streaming) return;
-    const next: ChatMessage[] = [...messages, { role: 'user', content: text }];
-    setMessages(next);
-    setDraft('');
-    setStreaming(true);
-    setStreamingText('');
-    abortRef.current?.abort();
-    abortRef.current = new AbortController();
-
-    let accumulated = '';
-    await streamClaudeChat(
-      next,
-      {
-        onDelta: (delta) => {
-          accumulated += delta;
-          setStreamingText(accumulated);
-          // Parse itinerary suggestions inline (very light heuristic)
-          maybeUpdateItineraryFromText(accumulated);
-        },
-        onDone: () => {
-          setMessages((m) => [...m, { role: 'assistant', content: accumulated }]);
-          setStreamingText('');
-          setStreaming(false);
-        },
-        onError: (msg) => {
-          toast.error(msg);
-          setStreaming(false);
-          setStreamingText('');
-        },
-      },
-      abortRef.current.signal,
+  // Title autocompletes when destination is picked & user hasn't customised it.
+  useEffect(() => {
+    if (!builder.destinationId || trip) return;
+    const dest = destinations.find((d) => d.id === builder.destinationId);
+    if (!dest) return;
+    setTitle((current) =>
+      current === 'New trip' || current.startsWith('Trip to ') ? `Trip to ${dest.name}` : current,
     );
-  };
+  }, [builder.destinationId, destinations, trip]);
 
-  const maybeUpdateItineraryFromText = (text: string) => {
-    // Very simple parse: look for "Day N: <title>" lines and create a day card per match.
-    const re = /Day\s+(\d+)\s*[:\-—]\s*([^\n]+)/gi;
-    const found: ItineraryDay[] = [];
-    const seen = new Set<number>();
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(text)) !== null) {
-      const n = Number(m[1]);
-      if (seen.has(n)) continue;
-      seen.add(n);
-      found.push({
-        id: `auto-day-${n}`,
-        label: `Day ${n} — ${m[2].trim()}`,
-        blocks: [
-          { time: 'morning', title: 'Morning · tap to edit' },
-          { time: 'afternoon', title: 'Afternoon · tap to edit' },
-          { time: 'evening', title: 'Evening · tap to edit' },
-        ],
-      });
+  // Tips refresh whenever destination/dates/budget change.
+  useEffect(() => {
+    if (!builder.destinationId) {
+      setTips([]);
+      return;
     }
-    if (found.length > 0) setItinerary(found);
+    Assistant.tips({
+      destinationId: builder.destinationId,
+      startDate: builder.startDate || null,
+      days: builder.days,
+      budgetTier: builder.budgetTier,
+    })
+      .then(setTips)
+      .catch(() => setTips([]));
+  }, [builder.destinationId, builder.startDate, builder.days, builder.budgetTier]);
+
+  const filteredDestinations = useMemo(() => {
+    const q = builder.destinationQuery.trim().toLowerCase();
+    if (!q) return destinations.slice(0, 8);
+    return destinations.filter((d) =>
+      [d.name, d.country, d.region].some((s) => s.toLowerCase().includes(q)),
+    ).slice(0, 8);
+  }, [destinations, builder.destinationQuery]);
+
+  const suggestedChips = useMemo(() => destinations.slice(0, 6), [destinations]);
+
+  const setVibe = (vibe: string) => {
+    setBuilder((b) => ({
+      ...b,
+      vibes: b.vibes.includes(vibe) ? b.vibes.filter((v) => v !== vibe) : [...b.vibes, vibe],
+    }));
   };
 
-  const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
-  const handleDragEnd = (e: DragEndEvent) => {
-    const { active, over } = e;
-    if (!over || active.id === over.id) return;
-    setItinerary((days) => {
-      const oldIndex = days.findIndex((d) => d.id === active.id);
-      const newIndex = days.findIndex((d) => d.id === over.id);
-      return arrayMove(days, oldIndex, newIndex);
-    });
+  const pickDestination = (d: Destination) => {
+    setBuilder((b) => ({ ...b, destinationId: d.id, destinationQuery: d.name }));
   };
 
-  const addDay = () => {
-    setItinerary((d) => [
-      ...d,
-      {
-        id: uid(),
-        label: `Day ${d.length + 1}`,
-        blocks: [
-          { time: 'morning', title: 'Add a morning activity' },
-          { time: 'afternoon', title: 'Add an afternoon activity' },
-          { time: 'evening', title: 'Add an evening activity' },
-        ],
-      },
-    ]);
-  };
-
-  const removeDay = (id: string) => {
-    setItinerary((d) => d.filter((x) => x.id !== id));
-  };
-
-  const updateBlock = (dayId: string, blockIdx: number, value: string) => {
+  const updateBlock = (dayId: string, blockIdx: number, patch: Partial<ItineraryBlock>) => {
     setItinerary((days) =>
       days.map((d) =>
         d.id === dayId
-          ? { ...d, blocks: d.blocks.map((b, i) => (i === blockIdx ? { ...b, title: value } : b)) }
+          ? { ...d, blocks: d.blocks.map((b, i) => (i === blockIdx ? { ...b, ...patch } : b)) }
           : d,
       ),
     );
   };
 
+  const replaceBlockWithExperience = (
+    dayId: string,
+    blockIdx: number,
+    time: ItineraryBlock['time'],
+    exp: Experience,
+  ) => {
+    updateBlock(dayId, blockIdx, {
+      title: exp.name,
+      experienceId: exp.id,
+      category: exp.category,
+      time,
+    });
+    setEditingSlot(null);
+  };
+
+  const clearBlock = (dayId: string, blockIdx: number, time: ItineraryBlock['time']) => {
+    updateBlock(dayId, blockIdx, {
+      title: `Open ${time} · tap to fill`,
+      experienceId: null,
+      category: undefined,
+    });
+    setEditingSlot(null);
+  };
+
   const saveTrip = async () => {
     try {
       if (trip) {
-        const updated = await Trips.update(trip.id, { title, itinerary });
+        const updated = await Trips.update(trip.id, {
+          title,
+          itinerary,
+          destinationId: builder.destinationId,
+          startDate: builder.startDate || null,
+        });
         updateTripInStore(updated);
         toast.success('Trip saved');
       } else {
-        const created = await Trips.create({ title, itinerary, status: 'planning' });
+        const created = await Trips.create({
+          title,
+          itinerary,
+          destinationId: builder.destinationId ?? undefined,
+          startDate: builder.startDate || null,
+          status: 'planning',
+        });
         addTripToStore(created);
         toast.success('Trip saved');
         navigate(`/planner/${created.id}`, { replace: true });
@@ -197,191 +279,346 @@ export default function Planner() {
     }
   };
 
-  const allMessages = useMemo(() => {
-    if (streamingText) {
-      return [...messages, { role: 'assistant' as const, content: streamingText, _streaming: true }];
-    }
-    return messages;
-  }, [messages, streamingText]);
+  const visibleTips = tips.filter((t) => !dismissedTips.has(t.id));
 
   return (
     <PageWrapper bare>
-      <div className="grid lg:grid-cols-[1fr_1fr] gap-0 lg:gap-6 px-0 lg:px-8 lg:py-8 max-w-6xl mx-auto">
-        {/* CHAT */}
-        <section className="flex flex-col h-[calc(100vh-9rem)] lg:h-[calc(100vh-7rem)] border-b lg:border-b-0 lg:border lg:rounded-3xl border-sage-300/30 bg-white dark:bg-forest-900/40">
-          <div className="px-5 py-4 border-b border-sage-300/20 flex items-center gap-2">
+      <div className="grid lg:grid-cols-[440px_1fr] gap-0 lg:gap-6 px-0 lg:px-8 lg:py-8 max-w-6xl mx-auto">
+        {/* LEFT — guided builder */}
+        <section className="flex flex-col gap-5 px-4 lg:px-0 py-5 lg:py-0 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto pb-safe">
+          <header className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-sage-700" />
-            <h2 className="font-serif text-xl text-forest-900 dark:text-cream-50">Co-pilot</h2>
-            <div className="flex-1" />
-            {aiEnabled === false && (
-              <span className="inline-flex items-center gap-1 text-[11px] text-warning-500">
-                <AlertCircle className="h-3 w-3" /> Offline mode
-              </span>
-            )}
-          </div>
+            <h2 className="font-serif text-xl text-forest-900 dark:text-cream-50">Trip builder</h2>
+          </header>
 
-          <div ref={chatScrollRef} className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
-            {allMessages.map((m, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2 }}
-                className={cn('max-w-[88%]', m.role === 'user' ? 'ml-auto' : '')}
-              >
-                <div
-                  className={cn(
-                    'px-4 py-3 rounded-2xl text-sm whitespace-pre-wrap leading-relaxed',
-                    m.role === 'user'
-                      ? 'bg-sage-700 text-cream-50 rounded-br-md'
-                      : 'bg-mist-100 text-forest-900 dark:bg-forest-700/40 dark:text-cream-50 rounded-bl-md',
-                  )}
-                >
-                  <span className={(m as { _streaming?: boolean })._streaming ? 'typing-cursor' : ''}>
-                    {m.content}
-                  </span>
-                </div>
-              </motion.div>
-            ))}
-
-            {messages.length === 1 && (
-              <div className="pt-2">
-                <p className="text-xs uppercase tracking-widest text-ink-500 mb-2">Try one of these</p>
-                <div className="flex flex-wrap gap-2">
-                  {SUGGEST_PROMPTS.map((p) => (
-                    <button
-                      key={p}
-                      onClick={() => send(p)}
-                      className="px-3 py-1.5 rounded-full bg-cream-200 text-forest-900 text-xs hover:bg-cream-100 transition-colors active:scale-95"
-                    >
-                      {p}
-                    </button>
-                  ))}
-                </div>
+          <Card>
+            <p className="text-[10px] uppercase tracking-widest text-ink-500 mb-2">Where to?</p>
+            <Input
+              value={builder.destinationQuery}
+              placeholder="Search a destination"
+              onChange={(e) => setBuilder((b) => ({ ...b, destinationQuery: e.target.value, destinationId: null }))}
+            />
+            {!builder.destinationId && (
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {(builder.destinationQuery ? filteredDestinations : suggestedChips).map((d) => (
+                  <Chip key={d.id} onClick={() => pickDestination(d)} size="sm">
+                    {d.name}
+                  </Chip>
+                ))}
+                {filteredDestinations.length === 0 && (
+                  <p className="text-xs text-ink-500">No matches — try another name.</p>
+                )}
               </div>
             )}
-          </div>
+            {builder.destinationId && (
+              <div className="mt-3 inline-flex items-center gap-2 text-xs text-sage-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-sage-700" />
+                Picked · tap again to change
+              </div>
+            )}
+          </Card>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              send(draft);
-            }}
-            className="p-3 border-t border-sage-300/20 flex items-center gap-2 pb-safe"
-          >
-            <Input
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              placeholder="Plan 5 days in Oman..."
-              className="flex-1"
+          <Card>
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-[10px] uppercase tracking-widest text-ink-500">How long?</p>
+              <span className="font-mono text-sm">{builder.days} days</span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={30}
+              value={builder.days}
+              onChange={(e) => setBuilder((b) => ({ ...b, days: Number(e.target.value) }))}
+              className="w-full accent-sage-700"
             />
-            <Button type="submit" loading={streaming} icon={<Send />} aria-label="Send">
-              <span className="sr-only">Send</span>
-            </Button>
-          </form>
+            <div className="flex justify-between text-[10px] text-ink-500 mt-1">
+              <span>1</span>
+              <span>15</span>
+              <span>30</span>
+            </div>
+          </Card>
+
+          <Card>
+            <p className="text-[10px] uppercase tracking-widest text-ink-500 mb-2">Travel style</p>
+            <div className="flex flex-wrap gap-1.5">
+              {VIBE_CATALOG.map((v) => (
+                <Chip key={v} active={builder.vibes.includes(v)} onClick={() => setVibe(v)} size="sm">
+                  {v}
+                </Chip>
+              ))}
+            </div>
+          </Card>
+
+          <Card>
+            <p className="text-[10px] uppercase tracking-widest text-ink-500 mb-2">Budget</p>
+            <div className="grid grid-cols-3 gap-2">
+              {BUDGET_TIERS.map((t) => (
+                <button
+                  key={t.value}
+                  onClick={() => setBuilder((b) => ({ ...b, budgetTier: t.value }))}
+                  className={cn(
+                    'rounded-xl p-3 text-left border transition-all duration-150',
+                    builder.budgetTier === t.value
+                      ? 'border-sage-700 bg-sage-700/10'
+                      : 'border-sage-300/30 hover:border-sage-500/60',
+                  )}
+                >
+                  <p className="text-sm font-medium">{t.label}</p>
+                  <p className="text-[10px] text-ink-500 mt-0.5 leading-snug">{t.sub}</p>
+                </button>
+              ))}
+            </div>
+          </Card>
+
+          <Card>
+            <p className="text-[10px] uppercase tracking-widest text-ink-500 mb-2">Travelers</p>
+            <div className="flex flex-wrap gap-1.5">
+              {TRAVELER_TYPES.map((t) => (
+                <Chip
+                  key={t.id}
+                  active={builder.travelers === t.id}
+                  onClick={() => setBuilder((b) => ({ ...b, travelers: t.id }))}
+                  size="sm"
+                >
+                  {t.label}
+                </Chip>
+              ))}
+            </div>
+          </Card>
+
+          <Card>
+            <p className="text-[10px] uppercase tracking-widest text-ink-500 mb-2">Start date</p>
+            <input
+              type="date"
+              value={builder.startDate}
+              onChange={(e) => setBuilder((b) => ({ ...b, startDate: e.target.value }))}
+              className="w-full bg-transparent border border-sage-300/40 rounded-xl px-3.5 py-3 text-sm text-forest-900 dark:text-cream-50 focus:outline-none focus:border-sage-500"
+            />
+          </Card>
+
+          <AnimatePresence>
+            {visibleTips.length > 0 && (
+              <motion.div
+                key="tips"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="space-y-2"
+              >
+                <p className="text-[10px] uppercase tracking-widest text-ink-500">Smart tips</p>
+                {visibleTips.map((t) => (
+                  <TipCard key={t.id} tip={t} onDismiss={() => setDismissedTips((s) => new Set(s).add(t.id))} />
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </section>
 
-        {/* ITINERARY */}
-        <section className="px-4 py-6 lg:px-0 lg:py-0">
-          <div className="flex items-center gap-3 mb-4">
+        {/* RIGHT — live itinerary */}
+        <section className="px-4 lg:px-0 py-6 lg:py-0">
+          <div className="flex items-center gap-3 mb-5">
             <Input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               label="Trip title"
               className="flex-1"
             />
+            <Button
+              variant="secondary"
+              icon={<RefreshCw className={cn(generating && 'animate-spin')} />}
+              onClick={() => regenerate({ reshuffle: true })}
+              disabled={!builder.destinationId}
+            >
+              Regenerate
+            </Button>
+            <Button icon={<Save />} onClick={saveTrip} disabled={!builder.destinationId && !trip}>
+              Save
+            </Button>
           </div>
 
-          {itinerary.length === 0 ? (
+          {!builder.destinationId && itinerary.length === 0 ? (
             <EmptyState
               icon={<Sparkles />}
-              title="No days yet"
-              description="Ask the co-pilot to draft a plan, or start adding days manually."
-              action={
-                <Button icon={<Plus />} onClick={addDay}>
-                  Add a day
-                </Button>
-              }
+              title="Pick a destination to begin"
+              description="The right side will fill in instantly with a day-by-day plan you can edit. No waiting, no API calls — fully offline."
             />
+          ) : itinerary.length === 0 && generating ? (
+            <ItinerarySkeleton days={builder.days} />
           ) : (
-            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-              <SortableContext items={itinerary.map((d) => d.id)} strategy={verticalListSortingStrategy}>
-                <div className="space-y-3">
-                  {itinerary.map((d) => (
-                    <SortableDay
-                      key={d.id}
-                      day={d}
-                      onChangeBlock={(idx, v) => updateBlock(d.id, idx, v)}
-                      onRemove={() => removeDay(d.id)}
-                    />
-                  ))}
-                </div>
-              </SortableContext>
-            </DndContext>
+            <motion.div
+              key={itinerary.map((d) => d.id).join('|')}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.2 }}
+              className="space-y-3"
+            >
+              {itinerary.map((day) => (
+                <DayCard
+                  key={day.id}
+                  day={day}
+                  onEditSlot={(blockIndex, time) => setEditingSlot({ dayId: day.id, blockIndex, time })}
+                  onClearSlot={(blockIndex, time) => clearBlock(day.id, blockIndex, time)}
+                />
+              ))}
+            </motion.div>
           )}
-
-          <div className="mt-4 flex gap-2">
-            <Button variant="secondary" icon={<Plus />} onClick={addDay}>
-              Add day
-            </Button>
-            <div className="flex-1" />
-            <Button icon={<Save />} onClick={saveTrip}>
-              Save trip
-            </Button>
-          </div>
         </section>
       </div>
+
+      {/* Slot picker sheet */}
+      <AnimatePresence>
+        {editingSlot && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-40 bg-forest-900/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-3"
+            onClick={() => setEditingSlot(null)}
+          >
+            <motion.div
+              initial={{ y: 24, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 24, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="bg-white dark:bg-forest-900 rounded-3xl w-full max-w-lg max-h-[80vh] flex flex-col overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <header className="flex items-center justify-between p-5 border-b border-sage-300/30">
+                <div>
+                  <p className="text-[10px] uppercase tracking-widest text-ink-500">Pick for {editingSlot.time}</p>
+                  <h3 className="font-serif text-xl">Alternative experiences</h3>
+                </div>
+                <button
+                  onClick={() => setEditingSlot(null)}
+                  className="h-9 w-9 rounded-full inline-flex items-center justify-center hover:bg-mist-100 dark:hover:bg-forest-700/40"
+                  aria-label="Close"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </header>
+              <div className="overflow-y-auto p-3 space-y-1.5">
+                {pool
+                  .filter((e) => e.timeOfDay.includes(editingSlot.time))
+                  .map((e) => (
+                    <button
+                      key={e.id}
+                      onClick={() =>
+                        replaceBlockWithExperience(editingSlot.dayId, editingSlot.blockIndex, editingSlot.time, e)
+                      }
+                      className="w-full text-left p-3 rounded-xl hover:bg-mist-100 dark:hover:bg-forest-700/40 transition-colors"
+                    >
+                      <p className="text-sm font-medium">{e.name}</p>
+                      <p className="text-[11px] text-ink-500 mt-0.5">
+                        {e.category} · {e.duration}h · {e.vibes.slice(0, 3).join(' · ')}
+                      </p>
+                    </button>
+                  ))}
+                {pool.filter((e) => e.timeOfDay.includes(editingSlot.time)).length === 0 && (
+                  <p className="text-xs text-ink-500 p-4 text-center">No alternatives for this time slot.</p>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </PageWrapper>
   );
 }
 
-function SortableDay({
-  day,
-  onChangeBlock,
-  onRemove,
-}: {
+type DayCardProps = {
   day: ItineraryDay;
-  onChangeBlock: (idx: number, v: string) => void;
-  onRemove: () => void;
-}) {
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: day.id });
-  const style = {
-    transform: CSS.Transform.toString(transform),
-    transition,
-    opacity: isDragging ? 0.6 : 1,
-  };
+  onEditSlot: (blockIndex: number, time: ItineraryBlock['time']) => void;
+  onClearSlot: (blockIndex: number, time: ItineraryBlock['time']) => void;
+};
 
+const DayCard = memo(function DayCard({ day, onEditSlot, onClearSlot }: DayCardProps) {
   return (
-    <Card ref={setNodeRef} style={style} padded={false} className="p-5">
-      <header className="flex items-center gap-2 mb-3" {...attributes} {...listeners}>
-        <div className="font-serif text-xl text-forest-900 dark:text-cream-50 flex-1 cursor-grab active:cursor-grabbing">
-          {day.label}
-        </div>
-        <button
-          onClick={onRemove}
-          aria-label="Remove day"
-          className="h-8 w-8 rounded-full inline-flex items-center justify-center text-ink-500 hover:text-danger-500 hover:bg-mist-100 transition-colors"
-        >
-          <Trash2 className="h-4 w-4" />
-        </button>
-      </header>
-      <div className="space-y-2">
+    <Card padded={false} className="p-5">
+      <header className="font-serif text-xl text-forest-900 dark:text-cream-50 mb-3">{day.label}</header>
+      <div className="space-y-1.5">
         {day.blocks.map((b, i) => (
           <div
             key={i}
-            className="flex items-start gap-3 py-2 border-t border-sage-300/20 first:border-t-0"
+            className="group flex items-start gap-3 py-2 border-t border-sage-300/20 first:border-t-0"
           >
             <span className="mt-0.5 text-[10px] uppercase tracking-widest font-medium text-ink-500 w-20 shrink-0">
               {b.time}
             </span>
-            <input
-              value={b.title}
-              onChange={(e) => onChangeBlock(i, e.target.value)}
-              className="flex-1 bg-transparent outline-none text-sm text-forest-900 dark:text-cream-50 focus:bg-mist-100 dark:focus:bg-forest-700/40 rounded-lg px-2 py-1 -mx-2 transition-colors"
-            />
+            <div className="flex-1 min-w-0">
+              <p className={cn('text-sm', !b.experienceId && 'text-ink-500 italic')}>{b.title}</p>
+              {b.category && (
+                <p className="text-[10px] text-ink-500 mt-0.5">{b.category}</p>
+              )}
+            </div>
+            <button
+              onClick={() => onEditSlot(i, b.time)}
+              className="opacity-0 group-hover:opacity-100 focus:opacity-100 h-7 w-7 rounded-full inline-flex items-center justify-center text-ink-500 hover:bg-mist-100 dark:hover:bg-forest-700/40 transition-opacity"
+              aria-label={`Edit ${b.time}`}
+            >
+              <Pencil className="h-3.5 w-3.5" />
+            </button>
+            {b.experienceId && (
+              <button
+                onClick={() => onClearSlot(i, b.time)}
+                className="opacity-0 group-hover:opacity-100 focus:opacity-100 h-7 w-7 rounded-full inline-flex items-center justify-center text-ink-500 hover:bg-mist-100 dark:hover:bg-forest-700/40 transition-opacity"
+                aria-label={`Clear ${b.time}`}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
         ))}
       </div>
     </Card>
+  );
+}, (a, b) => a.day === b.day);
+
+function ItinerarySkeleton({ days }: { days: number }) {
+  return (
+    <div className="space-y-3">
+      {Array.from({ length: Math.min(days, 6) }).map((_, i) => (
+        <Card key={i} padded={false} className="p-5">
+          <div className="h-6 w-24 rounded bg-mist-100 dark:bg-forest-700/40 animate-pulse mb-3" />
+          {[0, 1, 2].map((row) => (
+            <div key={row} className="flex items-center gap-3 py-2 border-t border-sage-300/20 first:border-t-0">
+              <div className="h-3 w-16 rounded bg-mist-100 dark:bg-forest-700/40 animate-pulse" />
+              <div className="h-3 flex-1 rounded bg-mist-100 dark:bg-forest-700/40 animate-pulse" />
+            </div>
+          ))}
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function TipCard({ tip, onDismiss }: { tip: PlanningTip; onDismiss: () => void }) {
+  const Icon = tip.severity === 'warning' ? AlertTriangle : tip.severity === 'tip' ? Lightbulb : InfoIcon;
+  const tone =
+    tip.severity === 'warning'
+      ? 'border-warning-500/50 bg-warning-500/10 text-forest-900'
+      : tip.severity === 'tip'
+        ? 'border-sage-500/40 bg-sage-300/15 text-forest-900'
+        : 'border-sage-300/40 bg-mist-100 text-forest-900';
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className={cn('relative rounded-2xl border px-4 py-3 pr-9 text-sm dark:text-cream-50/90 dark:bg-forest-900/40', tone)}
+    >
+      <div className="flex items-start gap-2.5">
+        <Icon className="h-4 w-4 shrink-0 mt-0.5 text-sage-700 dark:text-sage-300" />
+        <p className="leading-relaxed">{tip.message}</p>
+      </div>
+      <button
+        onClick={onDismiss}
+        aria-label="Dismiss"
+        className="absolute top-2 right-2 h-7 w-7 rounded-full inline-flex items-center justify-center text-ink-500 hover:bg-white/60 dark:hover:bg-forest-700/40"
+      >
+        <X className="h-3.5 w-3.5" />
+      </button>
+    </motion.div>
   );
 }

@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { Compass, Sparkles, Map, CheckSquare, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { preloadRoute } from '@/lib/routes';
 
 const items = [
   { to: '/', label: 'Discover', icon: Compass },
@@ -19,6 +20,9 @@ export function BottomNav() {
             key={to}
             to={to}
             end={to === '/'}
+            onTouchStart={() => preloadRoute(to)}
+            onMouseEnter={() => preloadRoute(to)}
+            onFocus={() => preloadRoute(to)}
             className={({ isActive }) =>
               cn(
                 'flex flex-col items-center justify-center gap-1 py-2.5 text-xs font-medium transition-colors min-h-[56px]',

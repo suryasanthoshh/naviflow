@@ -9,7 +9,7 @@ import { CardStack } from '@/components/fyp/CardStack';
 import { SkeletonCard } from '@/components/ui/Skeleton';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { Button } from '@/components/ui/Button';
-import { Destinations, Memory, Trips, type Destination } from '@/lib/api';
+import { Assistant, Memory, Trips, type Destination } from '@/lib/api';
 import { useMemoryStore } from '@/store/useMemoryStore';
 import { usePreferencesStore } from '@/store/usePreferencesStore';
 import { useUserStore } from '@/store/useUserStore';
@@ -41,7 +41,7 @@ export default function Home() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    Destinations.feed(requestParams)
+    Assistant.feed(requestParams)
       .then((data) => {
         if (!cancelled) setItems(data);
       })

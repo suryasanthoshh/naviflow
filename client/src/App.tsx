@@ -1,18 +1,22 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
+import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
+import { RouteFallback } from '@/components/shared/RouteFallback';
 import { useUserStore } from '@/store/useUserStore';
 import { useKeyboardShortcuts } from '@/hooks/useKeyboardShortcuts';
-import Onboarding from '@/pages/Onboarding';
-import Home from '@/pages/Home';
-import Planner from '@/pages/Planner';
-import Navigate_ from '@/pages/Navigate';
-import Checklists from '@/pages/Checklists';
-import Journeys from '@/pages/Journeys';
-import Destination from '@/pages/Destination';
-import Budget from '@/pages/Budget';
-import Settings from '@/pages/Settings';
-import NotFound from '@/pages/NotFound';
+import {
+  HomePage,
+  PlannerPage,
+  NavigatePage,
+  ChecklistsPage,
+  JourneysPage,
+  DestinationPage,
+  BudgetPage,
+  SettingsPage,
+  OnboardingPage,
+  NotFoundPage,
+} from '@/lib/routes';
 
 export default function App() {
   const location = useLocation();
@@ -30,21 +34,25 @@ export default function App() {
   }
 
   return (
-    <Routes>
-      <Route path="/onboarding" element={<Onboarding />} />
-      <Route element={<AppLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/planner" element={<Planner />} />
-        <Route path="/planner/:tripId" element={<Planner />} />
-        <Route path="/navigate" element={<Navigate_ />} />
-        <Route path="/checklists" element={<Checklists />} />
-        <Route path="/journeys" element={<Journeys />} />
-        <Route path="/destination/:id" element={<Destination />} />
-        <Route path="/budget" element={<Budget />} />
-        <Route path="/budget/:tripId" element={<Budget />} />
-        <Route path="/settings" element={<Settings />} />
-      </Route>
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <ErrorBoundary>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="/onboarding" element={<OnboardingPage />} />
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/planner" element={<PlannerPage />} />
+            <Route path="/planner/:tripId" element={<PlannerPage />} />
+            <Route path="/navigate" element={<NavigatePage />} />
+            <Route path="/checklists" element={<ChecklistsPage />} />
+            <Route path="/journeys" element={<JourneysPage />} />
+            <Route path="/destination/:id" element={<DestinationPage />} />
+            <Route path="/budget" element={<BudgetPage />} />
+            <Route path="/budget/:tripId" element={<BudgetPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+          </Route>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
   );
 }

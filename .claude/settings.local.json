@@ -2,10 +2,15 @@
   "permissions": {
     "allow": [
       "Bash(npm run *)",
+      "Bash(git merge *)",
+      "Bash(git stash *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(awk -F'\"destinationId\"' '/\"destinationId\"/ {n++} END {print \"destination groups:\", n}' server/src/data/experiences.json)",
+      "Bash(awk '/\"id\":/ {n++} END {print \"destinations.json id count:\", n}' server/src/data/destinations.json)",
       "Bash(npm install *)",
-      "Bash(node *)",
-      "Bash(curl *)",
-      "Bash(powershell -Command 'Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }')"
+      "Bash(npx tsc *)",
+      "Bash(npx eslint *)"
     ]
   }
 }

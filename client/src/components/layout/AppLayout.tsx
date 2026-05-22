@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
-import { Outlet, useLocation, useOutlet } from 'react-router-dom';
+import { Suspense, useEffect } from 'react';
+import { useLocation, useOutlet } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { Sidebar } from './Sidebar';
 import { BottomNav } from './BottomNav';
 import { TopBar } from './TopBar';
+import { RouteFallback } from '@/components/shared/RouteFallback';
 
 export function AppLayout() {
   const { pathname } = useLocation();
@@ -19,7 +20,9 @@ export function AppLayout() {
         <TopBar />
         <div className="flex-1 pb-20 md:pb-0">
           <AnimatePresence mode="wait" initial={false}>
-            <div key={pathname}>{outlet}</div>
+            <div key={pathname}>
+              <Suspense fallback={<RouteFallback />}>{outlet}</Suspense>
+            </div>
           </AnimatePresence>
         </div>
         <BottomNav />

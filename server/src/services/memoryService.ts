@@ -64,17 +64,3 @@ export const buildMemoryProfile = (): MemoryProfile => {
   };
 };
 
-export const formatMemoryForPrompt = (profile: MemoryProfile): string => {
-  const nameOf = (id: string) => destinations.find((d) => d.id === id)?.name ?? id;
-  const budgetLabel = profile.budgetTier === 1 ? 'Budget' : profile.budgetTier === 2 ? 'Mid-range' : profile.budgetTier === 3 ? 'Luxury' : 'Not set';
-  return [
-    'USER PROFILE:',
-    `- Home region: ${profile.homeRegion ?? 'Not set'}`,
-    `- Budget tier: ${budgetLabel}`,
-    `- Preferred vibes: ${profile.vibes.length ? profile.vibes.join(', ') : 'Not set'}`,
-    `- Past destinations: ${profile.topVisited.length ? profile.topVisited.map(nameOf).join(', ') : 'None yet'}`,
-    `- Saved destinations: ${profile.topSaved.length ? profile.topSaved.map(nameOf).join(', ') : 'None yet'}`,
-    `- Skipped vibes: ${profile.skippedVibes.length ? profile.skippedVibes.join(', ') : 'None yet'}`,
-    `- Trips planned to date: ${profile.totalTripsPlanned}`,
-  ].join('\n');
-};
