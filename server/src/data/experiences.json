@@ -1,0 +1,552 @@
+[
+  {
+    "destinationId": "dubai",
+    "experiences": [
+      { "id": "dxb-burj-khalifa", "name": "Burj Khalifa Observation Deck", "category": "Landmark", "vibes": ["Urban", "Luxury", "Architecture"], "duration": 2, "timeOfDay": ["morning", "evening"], "budgetTier": 2, "indoor": true, "tags": ["iconic", "views", "photography"] },
+      { "id": "dxb-old-dubai-walk", "name": "Al Fahidi Historical District walk", "category": "Heritage", "vibes": ["Cultural", "Heritage", "Budget"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["heritage", "walking", "authentic"] },
+      { "id": "dxb-mall", "name": "Dubai Mall + fountain show", "category": "Shopping", "vibes": ["Shopping", "Family", "Urban"], "duration": 3, "timeOfDay": ["afternoon", "evening"], "budgetTier": 2, "indoor": true, "tags": ["shopping", "family", "aquarium"] },
+      { "id": "dxb-desert-safari", "name": "Desert dune safari with Bedouin dinner", "category": "Adventure", "vibes": ["Adventure", "Family", "Cultural"], "duration": 5, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": false, "tags": ["dunes", "sunset", "bbq"] },
+      { "id": "dxb-jbr-beach", "name": "JBR beach + boardwalk evening", "category": "Beach", "vibes": ["Beach", "Relaxed", "Family"], "duration": 2, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["beach", "boardwalk", "sunset"] },
+      { "id": "dxb-spice-souk", "name": "Deira spice and gold souks", "category": "Cultural", "vibes": ["Cultural", "Shopping", "Budget"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["souk", "spices", "gold"] },
+      { "id": "dxb-palm", "name": "Palm Jumeirah monorail + The View", "category": "Landmark", "vibes": ["Urban", "Architecture", "Luxury"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 2, "indoor": true, "tags": ["views", "palm"] },
+      { "id": "dxb-dhow", "name": "Dhow cruise dinner on the Creek", "category": "Food", "vibes": ["Romantic", "Cultural", "Food"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": false, "tags": ["dinner", "cruise", "sunset"] },
+      { "id": "dxb-brunch", "name": "Friday brunch in Dubai Marina", "category": "Food", "vibes": ["Food", "Nightlife", "Luxury"], "duration": 4, "timeOfDay": ["afternoon"], "budgetTier": 3, "indoor": true, "tags": ["brunch", "marina"] },
+      { "id": "dxb-museum-future", "name": "Museum of the Future", "category": "Cultural", "vibes": ["Architecture", "Cultural", "Urban"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 2, "indoor": true, "tags": ["futurism", "design"] }
+    ]
+  },
+  {
+    "destinationId": "abu-dhabi",
+    "experiences": [
+      { "id": "auh-grand-mosque", "name": "Sheikh Zayed Grand Mosque", "category": "Spiritual", "vibes": ["Cultural", "Architecture", "Spiritual"], "duration": 2, "timeOfDay": ["morning", "evening"], "budgetTier": 1, "indoor": false, "tags": ["mosque", "iconic", "marble"] },
+      { "id": "auh-louvre", "name": "Louvre Abu Dhabi", "category": "Cultural", "vibes": ["Cultural", "Architecture", "Family"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": true, "tags": ["art", "museum", "dome"] },
+      { "id": "auh-corniche", "name": "Corniche bike ride and beach", "category": "Beach", "vibes": ["Beach", "Family", "Relaxed"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["beach", "bike"] },
+      { "id": "auh-yas-island", "name": "Yas Island theme park day", "category": "Adventure", "vibes": ["Adventure", "Family", "Luxury"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 3, "indoor": true, "tags": ["theme park", "ferrari world"] },
+      { "id": "auh-qasr-al-watan", "name": "Qasr Al Watan presidential palace", "category": "Heritage", "vibes": ["Cultural", "Architecture", "Luxury"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 2, "indoor": true, "tags": ["palace", "chandeliers"] },
+      { "id": "auh-emirates-palace-tea", "name": "Emirates Palace afternoon tea", "category": "Food", "vibes": ["Luxury", "Romantic", "Food"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 3, "indoor": true, "tags": ["tea", "gold leaf"] },
+      { "id": "auh-mangroves", "name": "Eastern Mangroves kayak", "category": "Nature", "vibes": ["Nature", "Adventure", "Off-beat"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 2, "indoor": false, "tags": ["kayak", "wildlife"] },
+      { "id": "auh-saadiyat-beach", "name": "Saadiyat Island beach day", "category": "Beach", "vibes": ["Beach", "Relaxed", "Family"], "duration": 4, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": false, "tags": ["white sand", "turtles"] },
+      { "id": "auh-heritage-village", "name": "Heritage Village by the Corniche", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Budget"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["heritage", "souk"] }
+    ]
+  },
+  {
+    "destinationId": "sharjah",
+    "experiences": [
+      { "id": "shj-al-noor", "name": "Al Noor Mosque guided visit", "category": "Spiritual", "vibes": ["Spiritual", "Cultural", "Architecture"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["mosque", "guided"] },
+      { "id": "shj-heart", "name": "Heart of Sharjah heritage walk", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Off-beat"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["heritage", "walk"] },
+      { "id": "shj-art-foundation", "name": "Sharjah Art Foundation galleries", "category": "Cultural", "vibes": ["Cultural", "Architecture"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["art", "biennial"] },
+      { "id": "shj-blue-souk", "name": "Blue Souk + jewellery hunt", "category": "Shopping", "vibes": ["Shopping", "Cultural", "Budget"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["souk", "jewellery"] },
+      { "id": "shj-lake", "name": "Al Qasba canal walk + Eye of the Emirates", "category": "Family", "vibes": ["Family", "Relaxed", "Urban"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["canal", "ferris wheel"] },
+      { "id": "shj-museum", "name": "Sharjah Museum of Islamic Civilization", "category": "Cultural", "vibes": ["Cultural", "Heritage", "Family"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["museum", "islamic art"] },
+      { "id": "shj-mleiha", "name": "Mleiha desert archaeology day", "category": "Adventure", "vibes": ["Adventure", "Off-beat", "Heritage"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["fossils", "stargazing"] },
+      { "id": "shj-rain-room", "name": "Rain Room at Sharjah Art Foundation", "category": "Cultural", "vibes": ["Cultural", "Family", "Off-beat"], "duration": 1, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": true, "tags": ["installation", "rain"] }
+    ]
+  },
+  {
+    "destinationId": "al-ain",
+    "experiences": [
+      { "id": "aln-jebel-hafeet", "name": "Jebel Hafeet sunset drive", "category": "Nature", "vibes": ["Nature", "Adventure", "Romantic"], "duration": 3, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["drive", "sunset", "views"] },
+      { "id": "aln-oasis", "name": "Al Ain Oasis falaj walk", "category": "Nature", "vibes": ["Nature", "Heritage", "Relaxed"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["palms", "irrigation"] },
+      { "id": "aln-jahili-fort", "name": "Al Jahili Fort", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Family"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["fort", "thesiger"] },
+      { "id": "aln-hili-park", "name": "Hili Archaeological Park", "category": "Heritage", "vibes": ["Heritage", "Off-beat", "Family"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["bronze age", "archaeology"] },
+      { "id": "aln-camel-market", "name": "Camel market early-morning visit", "category": "Cultural", "vibes": ["Cultural", "Off-beat", "Heritage"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["livestock", "auction"] },
+      { "id": "aln-wadi-adventure", "name": "Wadi Adventure rafting + zipline", "category": "Adventure", "vibes": ["Adventure", "Family"], "duration": 4, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": false, "tags": ["rafting", "zipline"] },
+      { "id": "aln-mubazzarah", "name": "Green Mubazzarah hot springs", "category": "Wellness", "vibes": ["Wellness", "Relaxed", "Nature"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["springs", "park"] },
+      { "id": "aln-zoo", "name": "Al Ain Zoo safari", "category": "Family", "vibes": ["Family", "Nature"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["safari", "kids"] }
+    ]
+  },
+  {
+    "destinationId": "riyadh",
+    "experiences": [
+      { "id": "ruh-diriyah", "name": "Diriyah At-Turaif heritage walk", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Architecture"], "duration": 3, "timeOfDay": ["afternoon", "evening"], "budgetTier": 2, "indoor": false, "tags": ["unesco", "mud-brick"] },
+      { "id": "ruh-edge-world", "name": "Edge of the World 4WD trip", "category": "Adventure", "vibes": ["Adventure", "Nature", "Off-beat"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["cliffs", "4wd"] },
+      { "id": "ruh-kingdom-tower", "name": "Kingdom Centre Sky Bridge", "category": "Landmark", "vibes": ["Urban", "Architecture", "Luxury"], "duration": 1, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": true, "tags": ["views", "skyline"] },
+      { "id": "ruh-national-museum", "name": "National Museum + King Abdulaziz Centre", "category": "Cultural", "vibes": ["Cultural", "Heritage", "Family"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["museum", "history"] },
+      { "id": "ruh-souq-zal", "name": "Souq Al-Zal antiques hunt", "category": "Shopping", "vibes": ["Shopping", "Cultural", "Heritage"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["antiques", "souk"] },
+      { "id": "ruh-boulevard", "name": "Riyadh Boulevard nightlife", "category": "Nightlife", "vibes": ["Nightlife", "Food", "Family"], "duration": 4, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": false, "tags": ["lights", "shows", "food"] },
+      { "id": "ruh-najd-village", "name": "Najd Village heritage dinner", "category": "Food", "vibes": ["Food", "Heritage", "Cultural"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": true, "tags": ["jareesh", "kabsa"] },
+      { "id": "ruh-king-abdulaziz", "name": "King Abdulaziz Historical Centre", "category": "Heritage", "vibes": ["Heritage", "Cultural"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["heritage"] },
+      { "id": "ruh-wadi-hanifah", "name": "Wadi Hanifah park walk", "category": "Nature", "vibes": ["Nature", "Relaxed", "Off-beat"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["park", "wadi"] }
+    ]
+  },
+  {
+    "destinationId": "jeddah",
+    "experiences": [
+      { "id": "jed-al-balad", "name": "Al-Balad UNESCO old town walk", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Architecture"], "duration": 3, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["unesco", "rawasheen"] },
+      { "id": "jed-corniche", "name": "Corniche walk + King Fahd Fountain", "category": "Landmark", "vibes": ["Coastal", "Relaxed", "Family"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["fountain", "sunset"] },
+      { "id": "jed-red-sea-dive", "name": "Red Sea snorkel / dive day", "category": "Adventure", "vibes": ["Adventure", "Beach", "Nature"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["coral", "snorkel"] },
+      { "id": "jed-floating-mosque", "name": "Al-Rahmah Floating Mosque", "category": "Spiritual", "vibes": ["Spiritual", "Architecture"], "duration": 1, "timeOfDay": ["morning", "evening"], "budgetTier": 1, "indoor": false, "tags": ["mosque", "sea"] },
+      { "id": "jed-mutabbaq", "name": "Street food crawl in Al-Balad", "category": "Food", "vibes": ["Food", "Cultural", "Budget"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["mutabbaq", "saleeg"] },
+      { "id": "jed-tayebat", "name": "Tayebat Museum collection", "category": "Cultural", "vibes": ["Cultural", "Heritage"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["museum"] },
+      { "id": "jed-jeddah-yacht", "name": "Yacht sunset cruise", "category": "Romantic", "vibes": ["Romantic", "Luxury", "Coastal"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 3, "indoor": false, "tags": ["yacht", "sunset"] },
+      { "id": "jed-souq-al-alawi", "name": "Souq Al-Alawi haggling", "category": "Shopping", "vibes": ["Shopping", "Cultural", "Budget"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["souk", "haggle"] }
+    ]
+  },
+  {
+    "destinationId": "alula",
+    "experiences": [
+      { "id": "ula-hegra", "name": "Hegra (Madain Saleh) guided tour", "category": "Heritage", "vibes": ["Heritage", "Bucket-list", "Cultural"], "duration": 5, "timeOfDay": ["morning"], "budgetTier": 3, "indoor": false, "tags": ["unesco", "nabataean"] },
+      { "id": "ula-elephant-rock", "name": "Elephant Rock sunset + fire pits", "category": "Nature", "vibes": ["Nature", "Romantic", "Bucket-list"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": false, "tags": ["sandstone", "sunset"] },
+      { "id": "ula-old-town", "name": "AlUla Old Town lantern walk", "category": "Heritage", "vibes": ["Heritage", "Romantic", "Cultural"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": false, "tags": ["lanterns", "mudbrick"] },
+      { "id": "ula-maraya", "name": "Maraya Concert Hall photo stop", "category": "Architecture", "vibes": ["Architecture", "Luxury", "Bucket-list"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 2, "indoor": false, "tags": ["mirror", "iconic"] },
+      { "id": "ula-balloon", "name": "Sunrise hot-air balloon over AlUla", "category": "Adventure", "vibes": ["Adventure", "Romantic", "Luxury"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 3, "indoor": false, "tags": ["balloon", "sunrise"] },
+      { "id": "ula-dadan", "name": "Dadan and Jabal Ikmah inscriptions", "category": "Heritage", "vibes": ["Heritage", "Off-beat", "Cultural"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 2, "indoor": false, "tags": ["inscriptions", "ancient"] },
+      { "id": "ula-stargazing", "name": "Gharameel rock formations stargazing", "category": "Nature", "vibes": ["Nature", "Romantic", "Off-beat"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 3, "indoor": false, "tags": ["stars", "desert"] },
+      { "id": "ula-bike", "name": "Oasis bike loop through palm groves", "category": "Adventure", "vibes": ["Adventure", "Nature", "Relaxed"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["bike", "palms"] },
+      { "id": "ula-arts-residency", "name": "AlJadidah arts residency", "category": "Cultural", "vibes": ["Cultural", "Off-beat", "Architecture"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["art", "residency"] }
+    ]
+  },
+  {
+    "destinationId": "mecca",
+    "experiences": [
+      { "id": "mca-haram", "name": "Masjid al-Haram worship and tawaf", "category": "Spiritual", "vibes": ["Spiritual", "Pilgrimage", "Bucket-list"], "duration": 3, "timeOfDay": ["morning", "afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["umrah", "kaaba"] },
+      { "id": "mca-jabal-noor", "name": "Jabal al-Noor (Cave of Hira) climb", "category": "Spiritual", "vibes": ["Spiritual", "Heritage", "Adventure"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["climb", "revelation"] },
+      { "id": "mca-clocktower", "name": "Makkah Clock Royal Tower viewpoint", "category": "Landmark", "vibes": ["Architecture", "Urban"], "duration": 1, "timeOfDay": ["afternoon", "evening"], "budgetTier": 2, "indoor": true, "tags": ["views"] },
+      { "id": "mca-jabal-thawr", "name": "Jabal Thawr visit", "category": "Spiritual", "vibes": ["Spiritual", "Heritage"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["history"] },
+      { "id": "mca-museum-haramain", "name": "Exhibition of the Two Holy Mosques", "category": "Cultural", "vibes": ["Cultural", "Spiritual", "Heritage"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["museum"] },
+      { "id": "mca-zamzam", "name": "Zamzam well station visit", "category": "Spiritual", "vibes": ["Spiritual", "Pilgrimage"], "duration": 1, "timeOfDay": ["morning", "afternoon", "evening"], "budgetTier": 1, "indoor": true, "tags": ["zamzam"] },
+      { "id": "mca-mina-mount", "name": "Mina + Mount Arafat drive", "category": "Heritage", "vibes": ["Heritage", "Spiritual", "Pilgrimage"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["hajj sites"] },
+      { "id": "mca-mall-arham", "name": "Abraj Al Bait Mall food court", "category": "Food", "vibes": ["Food", "Family"], "duration": 1, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": true, "tags": ["food court"] }
+    ]
+  },
+  {
+    "destinationId": "medina",
+    "experiences": [
+      { "id": "med-nabawi", "name": "Masjid al-Nabawi worship", "category": "Spiritual", "vibes": ["Spiritual", "Pilgrimage", "Bucket-list"], "duration": 3, "timeOfDay": ["morning", "afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["prophet", "rawdah"] },
+      { "id": "med-quba", "name": "Quba Mosque Saturday tradition", "category": "Spiritual", "vibes": ["Spiritual", "Heritage", "Cultural"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["first mosque"] },
+      { "id": "med-uhud", "name": "Mount Uhud + martyrs' cemetery", "category": "Heritage", "vibes": ["Heritage", "Spiritual"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["uhud", "history"] },
+      { "id": "med-quran-museum", "name": "Holy Quran Exhibition Hall", "category": "Cultural", "vibes": ["Cultural", "Spiritual", "Family"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["museum"] },
+      { "id": "med-dates-market", "name": "Date market (Quba district)", "category": "Shopping", "vibes": ["Shopping", "Cultural", "Food"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["ajwa", "dates"] },
+      { "id": "med-qiblatain", "name": "Masjid al-Qiblatain visit", "category": "Spiritual", "vibes": ["Spiritual", "Heritage"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["two qibla"] },
+      { "id": "med-medina-museum", "name": "Hejaz Railway Museum", "category": "Cultural", "vibes": ["Cultural", "Heritage", "Family"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["railway"] },
+      { "id": "med-saleeq-dinner", "name": "Saleeq dinner at a local mat'am", "category": "Food", "vibes": ["Food", "Cultural", "Budget"], "duration": 1, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": true, "tags": ["saleeq", "hejazi"] }
+    ]
+  },
+  {
+    "destinationId": "doha",
+    "experiences": [
+      { "id": "doh-mia", "name": "Museum of Islamic Art + park", "category": "Cultural", "vibes": ["Cultural", "Architecture", "Family"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["IM Pei", "museum"] },
+      { "id": "doh-souq-waqif", "name": "Souq Waqif evening", "category": "Cultural", "vibes": ["Cultural", "Food", "Shopping"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["souk", "shisha"] },
+      { "id": "doh-pearl", "name": "The Pearl Qatar marina walk", "category": "Urban", "vibes": ["Luxury", "Urban", "Coastal"], "duration": 2, "timeOfDay": ["afternoon", "evening"], "budgetTier": 2, "indoor": false, "tags": ["yachts"] },
+      { "id": "doh-katara", "name": "Katara Cultural Village + Amphitheatre", "category": "Cultural", "vibes": ["Cultural", "Architecture", "Family"], "duration": 3, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["culture", "art"] },
+      { "id": "doh-inland-sea", "name": "Khor Al Adaid inland sea 4WD", "category": "Adventure", "vibes": ["Adventure", "Nature", "Off-beat"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["dunes", "sea"] },
+      { "id": "doh-corniche", "name": "Doha Corniche cycle ride", "category": "Nature", "vibes": ["Coastal", "Relaxed", "Family"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["corniche", "cycle"] },
+      { "id": "doh-national-museum", "name": "National Museum of Qatar (rose desert)", "category": "Cultural", "vibes": ["Cultural", "Architecture"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": true, "tags": ["jean nouvel"] },
+      { "id": "doh-villaggio", "name": "Villaggio Mall gondola lap", "category": "Shopping", "vibes": ["Shopping", "Family", "Luxury"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": true, "tags": ["mall", "gondola"] },
+      { "id": "doh-banana-island", "name": "Banana Island day pass", "category": "Beach", "vibes": ["Beach", "Luxury", "Family"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 3, "indoor": false, "tags": ["resort", "beach"] }
+    ]
+  },
+  {
+    "destinationId": "kuwait-city",
+    "experiences": [
+      { "id": "kwi-towers", "name": "Kuwait Towers viewing deck", "category": "Landmark", "vibes": ["Architecture", "Urban", "Family"], "duration": 1, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": true, "tags": ["iconic", "skyline"] },
+      { "id": "kwi-grand-mosque", "name": "Grand Mosque guided tour", "category": "Spiritual", "vibes": ["Spiritual", "Architecture"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["mosque", "tour"] },
+      { "id": "kwi-mubarakiya", "name": "Souq Al-Mubarakiya food crawl", "category": "Food", "vibes": ["Food", "Cultural", "Budget"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["machboos", "souk"] },
+      { "id": "kwi-tareq-rajab", "name": "Tareq Rajab Museum", "category": "Cultural", "vibes": ["Cultural", "Heritage"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["islamic art"] },
+      { "id": "kwi-failaka", "name": "Failaka Island ferry day", "category": "Heritage", "vibes": ["Heritage", "Off-beat", "Coastal"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["ferry", "island"] },
+      { "id": "kwi-friday-brunch", "name": "Friday brunch at the Avenues", "category": "Food", "vibes": ["Food", "Family", "Luxury"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": true, "tags": ["brunch"] },
+      { "id": "kwi-scientific-center", "name": "Scientific Center aquarium", "category": "Family", "vibes": ["Family", "Cultural", "Coastal"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["aquarium", "kids"] },
+      { "id": "kwi-marina-walk", "name": "Marina Crescent evening walk", "category": "Coastal", "vibes": ["Coastal", "Relaxed", "Food"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["marina", "dinner"] }
+    ]
+  },
+  {
+    "destinationId": "manama",
+    "experiences": [
+      { "id": "bah-fort", "name": "Bahrain Fort (Qal'at al-Bahrain)", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Off-beat"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["unesco", "fort"] },
+      { "id": "bah-bab-bahrain", "name": "Bab Al Bahrain Souq", "category": "Shopping", "vibes": ["Shopping", "Cultural", "Heritage"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["souk", "spices"] },
+      { "id": "bah-tree-of-life", "name": "Tree of Life desert drive", "category": "Nature", "vibes": ["Nature", "Off-beat"], "duration": 2, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["mystery tree"] },
+      { "id": "bah-fateh-mosque", "name": "Al Fateh Grand Mosque tour", "category": "Spiritual", "vibes": ["Spiritual", "Architecture", "Cultural"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["mosque"] },
+      { "id": "bah-pearl-dive", "name": "Pearl-diving heritage experience", "category": "Heritage", "vibes": ["Heritage", "Adventure", "Cultural"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["pearls", "boat"] },
+      { "id": "bah-block-338", "name": "Block 338 cafe crawl", "category": "Food", "vibes": ["Food", "Cafes", "Cultural"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["coffee", "art"] },
+      { "id": "bah-loma", "name": "Lost Paradise of Dilmun water park", "category": "Family", "vibes": ["Family", "Adventure", "Beach"], "duration": 5, "timeOfDay": ["morning", "afternoon"], "budgetTier": 2, "indoor": false, "tags": ["water park", "kids"] },
+      { "id": "bah-national-museum", "name": "Bahrain National Museum", "category": "Cultural", "vibes": ["Cultural", "Heritage"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["museum"] }
+    ]
+  },
+  {
+    "destinationId": "muscat",
+    "experiences": [
+      { "id": "mct-grand-mosque", "name": "Sultan Qaboos Grand Mosque", "category": "Spiritual", "vibes": ["Spiritual", "Architecture", "Cultural"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["chandelier", "carpet"] },
+      { "id": "mct-mutrah", "name": "Mutrah Souq + corniche walk", "category": "Cultural", "vibes": ["Cultural", "Shopping", "Coastal"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["souk", "frankincense"] },
+      { "id": "mct-opera", "name": "Royal Opera House tour or show", "category": "Cultural", "vibes": ["Cultural", "Architecture", "Romantic"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 3, "indoor": true, "tags": ["opera"] },
+      { "id": "mct-wadi-shab", "name": "Wadi Shab swim + hidden cave", "category": "Adventure", "vibes": ["Adventure", "Nature", "Off-beat"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["swim", "cave"] },
+      { "id": "mct-bimmah-sinkhole", "name": "Bimmah Sinkhole detour", "category": "Nature", "vibes": ["Nature", "Off-beat", "Family"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["sinkhole", "swim"] },
+      { "id": "mct-qantab-snorkel", "name": "Qantab snorkel + dolphin watch", "category": "Adventure", "vibes": ["Adventure", "Nature", "Coastal"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["dolphins", "snorkel"] },
+      { "id": "mct-bait-al-zubair", "name": "Bait Al Zubair museum", "category": "Cultural", "vibes": ["Cultural", "Heritage"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["museum"] },
+      { "id": "mct-jebel-akhdar", "name": "Jebel Akhdar day trip", "category": "Nature", "vibes": ["Nature", "Mountains", "Adventure"], "duration": 8, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["4wd", "roses"] },
+      { "id": "mct-shati-al-qurum", "name": "Shati Al-Qurum beach evening", "category": "Beach", "vibes": ["Beach", "Relaxed", "Family"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["beach"] }
+    ]
+  },
+  {
+    "destinationId": "salalah",
+    "experiences": [
+      { "id": "sll-khareef-greenery", "name": "Khareef greenery drive (mountains)", "category": "Nature", "vibes": ["Nature", "Off-beat", "Romantic"], "duration": 4, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["monsoon", "green"] },
+      { "id": "sll-wadi-darbat", "name": "Wadi Darbat waterfalls + boat", "category": "Nature", "vibes": ["Nature", "Adventure", "Family"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["waterfall"] },
+      { "id": "sll-frankincense", "name": "Frankincense Land Museum + souq", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Shopping"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["frankincense"] },
+      { "id": "sll-mughsail", "name": "Mughsail blowholes + cliffs", "category": "Nature", "vibes": ["Nature", "Coastal", "Adventure"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["blowholes", "cliffs"] },
+      { "id": "sll-empty-quarter", "name": "Edge of the Empty Quarter trip", "category": "Adventure", "vibes": ["Adventure", "Nature", "Bucket-list"], "duration": 8, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["dunes", "remote"] },
+      { "id": "sll-al-husn", "name": "Al-Husn Souq evening", "category": "Shopping", "vibes": ["Shopping", "Cultural"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["souk"] },
+      { "id": "sll-job-tomb", "name": "Job's Tomb hilltop visit", "category": "Spiritual", "vibes": ["Spiritual", "Heritage"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["nabi ayoub"] },
+      { "id": "sll-coconut-row", "name": "Al Haffa coconut row + corniche", "category": "Coastal", "vibes": ["Coastal", "Relaxed"], "duration": 2, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["coconut", "beach"] }
+    ]
+  },
+  {
+    "destinationId": "nizwa",
+    "experiences": [
+      { "id": "niz-fort", "name": "Nizwa Fort sunrise climb", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Architecture"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["fort", "views"] },
+      { "id": "niz-souq-friday", "name": "Friday goat market and souq", "category": "Cultural", "vibes": ["Cultural", "Off-beat", "Heritage"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["goats", "auction"] },
+      { "id": "niz-bahla-fort", "name": "Bahla Fort UNESCO visit", "category": "Heritage", "vibes": ["Heritage", "Cultural"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["unesco", "mudbrick"] },
+      { "id": "niz-jabreen", "name": "Jabreen Castle interiors", "category": "Heritage", "vibes": ["Heritage", "Architecture", "Off-beat"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["castle", "frescoes"] },
+      { "id": "niz-jebel-akhdar-drive", "name": "Jebel Akhdar rose villages drive", "category": "Nature", "vibes": ["Nature", "Mountains", "Off-beat"], "duration": 5, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["roses", "terraces"] },
+      { "id": "niz-wadi-tanuf", "name": "Wadi Tanuf hike", "category": "Adventure", "vibes": ["Adventure", "Nature"], "duration": 4, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["hike", "wadi"] },
+      { "id": "niz-halwa", "name": "Halwa kitchen visit + tasting", "category": "Food", "vibes": ["Food", "Cultural", "Heritage"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["halwa", "tasting"] },
+      { "id": "niz-misfat", "name": "Misfat Al Abriyeen village walk", "category": "Heritage", "vibes": ["Heritage", "Off-beat", "Nature"], "duration": 3, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["village", "falaj"] }
+    ]
+  },
+  {
+    "destinationId": "amman",
+    "experiences": [
+      { "id": "amm-citadel", "name": "Amman Citadel + Temple of Hercules", "category": "Heritage", "vibes": ["Heritage", "Cultural"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["roman", "citadel"] },
+      { "id": "amm-roman-theatre", "name": "Roman Theatre + folklore museum", "category": "Heritage", "vibes": ["Heritage", "Cultural"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["theatre"] },
+      { "id": "amm-rainbow-street", "name": "Rainbow Street cafe crawl", "category": "Food", "vibes": ["Food", "Cafes", "Relaxed"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": true, "tags": ["cafe", "shisha"] },
+      { "id": "amm-king-abdullah", "name": "King Abdullah I Mosque tour", "category": "Spiritual", "vibes": ["Spiritual", "Architecture"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["mosque"] },
+      { "id": "amm-jordan-museum", "name": "Jordan Museum (Dead Sea Scrolls)", "category": "Cultural", "vibes": ["Cultural", "Heritage", "Family"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["museum", "scrolls"] },
+      { "id": "amm-habibah", "name": "Knafeh at Habibah", "category": "Food", "vibes": ["Food", "Cultural", "Budget"], "duration": 1, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": true, "tags": ["knafeh"] },
+      { "id": "amm-jerash-day", "name": "Jerash Roman ruins day trip", "category": "Heritage", "vibes": ["Heritage", "Bucket-list", "Cultural"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["roman", "ruins"] },
+      { "id": "amm-jara-souq", "name": "Souk Jara Friday market", "category": "Shopping", "vibes": ["Shopping", "Cultural"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["crafts", "summer"] },
+      { "id": "amm-mansaf", "name": "Mansaf at a traditional family-run mat'am", "category": "Food", "vibes": ["Food", "Cultural", "Heritage"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": true, "tags": ["mansaf"] }
+    ]
+  },
+  {
+    "destinationId": "petra",
+    "experiences": [
+      { "id": "pet-treasury", "name": "Hike the Siq to Al-Khazneh", "category": "Heritage", "vibes": ["Heritage", "Bucket-list", "Adventure"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["treasury", "siq"] },
+      { "id": "pet-monastery", "name": "Climb to the Monastery (Ad Deir)", "category": "Adventure", "vibes": ["Adventure", "Heritage", "Bucket-list"], "duration": 4, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["climb", "monastery"] },
+      { "id": "pet-by-night", "name": "Petra by Night candle walk", "category": "Romantic", "vibes": ["Romantic", "Cultural", "Bucket-list"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": false, "tags": ["candles", "music"] },
+      { "id": "pet-high-place", "name": "High Place of Sacrifice viewpoint", "category": "Adventure", "vibes": ["Adventure", "Heritage"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["hike", "views"] },
+      { "id": "pet-little-petra", "name": "Little Petra (Siq al-Barid)", "category": "Heritage", "vibes": ["Heritage", "Off-beat"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["caves"] },
+      { "id": "pet-bedouin-meal", "name": "Bedouin tea + meal in the caves", "category": "Food", "vibes": ["Food", "Cultural", "Heritage"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["bedouin", "tea"] },
+      { "id": "pet-back-trail", "name": "Back trail entrance from Little Petra", "category": "Adventure", "vibes": ["Adventure", "Off-beat", "Nature"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["hike", "guide"] },
+      { "id": "pet-museum", "name": "Petra Museum at the entrance", "category": "Cultural", "vibes": ["Cultural", "Heritage"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["museum"] }
+    ]
+  },
+  {
+    "destinationId": "wadi-rum",
+    "experiences": [
+      { "id": "wr-jeep-tour", "name": "Half-day jeep tour", "category": "Adventure", "vibes": ["Adventure", "Nature", "Bucket-list"], "duration": 4, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["jeep", "dunes"] },
+      { "id": "wr-bubble-camp", "name": "Bubble camp under the stars", "category": "Romantic", "vibes": ["Romantic", "Luxury", "Off-beat"], "duration": 4, "timeOfDay": ["evening"], "budgetTier": 3, "indoor": true, "tags": ["bubble", "stars"] },
+      { "id": "wr-stargazing", "name": "Bedouin stargazing experience", "category": "Nature", "vibes": ["Nature", "Romantic", "Off-beat"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["stars", "fire"] },
+      { "id": "wr-zalabia-dinner", "name": "Zalabia Bedouin underground oven dinner", "category": "Food", "vibes": ["Food", "Cultural", "Heritage"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["zarb", "bedouin"] },
+      { "id": "wr-climb", "name": "Rock climbing or scrambling", "category": "Adventure", "vibes": ["Adventure", "Nature"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["climbing"] },
+      { "id": "wr-balloon", "name": "Sunrise hot-air balloon over Rum", "category": "Adventure", "vibes": ["Adventure", "Romantic", "Bucket-list"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 3, "indoor": false, "tags": ["balloon"] },
+      { "id": "wr-lawrence", "name": "Lawrence Spring + Khazali Canyon", "category": "Heritage", "vibes": ["Heritage", "Adventure", "Off-beat"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["petroglyphs"] },
+      { "id": "wr-camel-ride", "name": "Camel ride into the desert", "category": "Cultural", "vibes": ["Cultural", "Adventure", "Romantic"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["camel", "sunset"] }
+    ]
+  },
+  {
+    "destinationId": "beirut",
+    "experiences": [
+      { "id": "bey-corniche", "name": "Corniche walk + Pigeon Rocks sunset", "category": "Coastal", "vibes": ["Coastal", "Relaxed", "Romantic"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["sunset", "rocks"] },
+      { "id": "bey-mar-mikhael", "name": "Mar Mikhael bar-hop", "category": "Nightlife", "vibes": ["Nightlife", "Food", "Cultural"], "duration": 4, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": true, "tags": ["bars", "music"] },
+      { "id": "bey-national-museum", "name": "Beirut National Museum", "category": "Cultural", "vibes": ["Cultural", "Heritage", "Family"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["museum", "sarcophagi"] },
+      { "id": "bey-souks", "name": "Beirut Souks shopping", "category": "Shopping", "vibes": ["Shopping", "Urban", "Luxury"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": true, "tags": ["shopping"] },
+      { "id": "bey-byblos-day", "name": "Byblos (Jbeil) old port day trip", "category": "Heritage", "vibes": ["Heritage", "Coastal", "Cultural"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["byblos", "phoenician"] },
+      { "id": "bey-baalbek-day", "name": "Baalbek Roman ruins day trip", "category": "Heritage", "vibes": ["Heritage", "Bucket-list"], "duration": 8, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["roman", "ruins"] },
+      { "id": "bey-pasta-class", "name": "Lebanese mezze cooking class", "category": "Food", "vibes": ["Food", "Cultural"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": true, "tags": ["cooking", "mezze"] },
+      { "id": "bey-cafe-em-nazih", "name": "Cafe Em Nazih breakfast manakeesh", "category": "Food", "vibes": ["Food", "Budget", "Cafes"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["manakeesh"] }
+    ]
+  },
+  {
+    "destinationId": "cairo",
+    "experiences": [
+      { "id": "cai-pyramids", "name": "Pyramids of Giza + Sphinx", "category": "Heritage", "vibes": ["Heritage", "Bucket-list", "Cultural"], "duration": 5, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["pyramids", "iconic"] },
+      { "id": "cai-egyptian-museum", "name": "Egyptian Museum (Tahrir)", "category": "Cultural", "vibes": ["Cultural", "Heritage"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["mummies", "museum"] },
+      { "id": "cai-gem", "name": "Grand Egyptian Museum (GEM)", "category": "Cultural", "vibes": ["Cultural", "Heritage", "Architecture"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": true, "tags": ["tutankhamun"] },
+      { "id": "cai-khan-khalili", "name": "Khan el-Khalili bazaar evening", "category": "Cultural", "vibes": ["Cultural", "Shopping", "Food"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["bazaar", "shisha"] },
+      { "id": "cai-coptic-cairo", "name": "Old Cairo Coptic quarter walk", "category": "Heritage", "vibes": ["Heritage", "Spiritual", "Cultural"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["coptic", "hanging church"] },
+      { "id": "cai-felucca", "name": "Felucca sail on the Nile at sunset", "category": "Romantic", "vibes": ["Romantic", "Coastal", "Relaxed"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["felucca", "sunset"] },
+      { "id": "cai-saqqara", "name": "Saqqara step pyramid + Memphis", "category": "Heritage", "vibes": ["Heritage", "Bucket-list"], "duration": 5, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["saqqara"] },
+      { "id": "cai-koshary", "name": "Koshary lunch at Abou Tarek", "category": "Food", "vibes": ["Food", "Budget", "Cultural"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["koshary"] },
+      { "id": "cai-citadel", "name": "Citadel of Saladin + Muhammad Ali Mosque", "category": "Heritage", "vibes": ["Heritage", "Spiritual", "Architecture"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["citadel"] }
+    ]
+  },
+  {
+    "destinationId": "luxor",
+    "experiences": [
+      { "id": "lxr-valley-kings", "name": "Valley of the Kings (3 tombs)", "category": "Heritage", "vibes": ["Heritage", "Bucket-list"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["tombs", "tutankhamun"] },
+      { "id": "lxr-karnak", "name": "Karnak Temple complex", "category": "Heritage", "vibes": ["Heritage", "Bucket-list"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["karnak"] },
+      { "id": "lxr-luxor-temple", "name": "Luxor Temple at dusk", "category": "Heritage", "vibes": ["Heritage", "Romantic"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["temple", "lit"] },
+      { "id": "lxr-balloon", "name": "Hot-air balloon over the Nile", "category": "Adventure", "vibes": ["Adventure", "Romantic", "Bucket-list"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["balloon", "sunrise"] },
+      { "id": "lxr-hatshepsut", "name": "Hatshepsut Temple + Colossi of Memnon", "category": "Heritage", "vibes": ["Heritage", "Architecture"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["hatshepsut"] },
+      { "id": "lxr-felucca-nile", "name": "Felucca Nile sunset sail", "category": "Romantic", "vibes": ["Romantic", "Coastal"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["felucca"] },
+      { "id": "lxr-mummification", "name": "Mummification Museum", "category": "Cultural", "vibes": ["Cultural", "Heritage", "Off-beat"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["mummies"] },
+      { "id": "lxr-bike-west", "name": "Bike ride through West Bank villages", "category": "Adventure", "vibes": ["Adventure", "Off-beat", "Nature"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["bike"] }
+    ]
+  },
+  {
+    "destinationId": "sharm-el-sheikh",
+    "experiences": [
+      { "id": "shm-ras-mohammed", "name": "Ras Mohammed snorkelling boat", "category": "Adventure", "vibes": ["Adventure", "Beach", "Nature"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["coral", "snorkel"] },
+      { "id": "shm-naama-bay", "name": "Naama Bay evening promenade", "category": "Nightlife", "vibes": ["Nightlife", "Food", "Relaxed"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["bars"] },
+      { "id": "shm-mt-sinai", "name": "Mount Sinai sunrise climb", "category": "Adventure", "vibes": ["Adventure", "Spiritual", "Bucket-list"], "duration": 8, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["sunrise", "monastery"] },
+      { "id": "shm-tiran", "name": "Tiran Island reef day", "category": "Adventure", "vibes": ["Adventure", "Beach", "Nature"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["reef"] },
+      { "id": "shm-quad-bike", "name": "Quad bike desert sunset", "category": "Adventure", "vibes": ["Adventure", "Family"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["quad", "desert"] },
+      { "id": "shm-blue-hole", "name": "Dahab Blue Hole day trip", "category": "Adventure", "vibes": ["Adventure", "Beach", "Off-beat"], "duration": 8, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["dive", "dahab"] },
+      { "id": "shm-spa", "name": "Resort spa day", "category": "Wellness", "vibes": ["Wellness", "Luxury", "Relaxed"], "duration": 4, "timeOfDay": ["afternoon"], "budgetTier": 3, "indoor": true, "tags": ["spa"] },
+      { "id": "shm-coral-reserve", "name": "Nabq Coral Reserve mangroves", "category": "Nature", "vibes": ["Nature", "Off-beat"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["mangroves"] }
+    ]
+  },
+  {
+    "destinationId": "istanbul",
+    "experiences": [
+      { "id": "ist-hagia-sophia", "name": "Hagia Sophia + Blue Mosque", "category": "Spiritual", "vibes": ["Spiritual", "Heritage", "Architecture"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["iconic", "byzantine"] },
+      { "id": "ist-grand-bazaar", "name": "Grand Bazaar + spice market", "category": "Shopping", "vibes": ["Shopping", "Cultural", "Food"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["bazaar", "spice"] },
+      { "id": "ist-bosphorus", "name": "Bosphorus ferry across continents", "category": "Coastal", "vibes": ["Coastal", "Relaxed", "Romantic"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["ferry", "asia"] },
+      { "id": "ist-galata", "name": "Galata Tower + Karaköy walk", "category": "Landmark", "vibes": ["Architecture", "Urban", "Food"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": true, "tags": ["tower", "neighbourhood"] },
+      { "id": "ist-topkapi", "name": "Topkapı Palace + harem", "category": "Heritage", "vibes": ["Heritage", "Cultural"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": true, "tags": ["palace"] },
+      { "id": "ist-hammam", "name": "Çemberlitaş Hammam wash", "category": "Wellness", "vibes": ["Wellness", "Cultural", "Heritage"], "duration": 2, "timeOfDay": ["afternoon", "evening"], "budgetTier": 2, "indoor": true, "tags": ["hammam"] },
+      { "id": "ist-balik-ekmek", "name": "Balık ekmek by Galata Bridge", "category": "Food", "vibes": ["Food", "Budget", "Cultural"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["street food"] },
+      { "id": "ist-basilica-cistern", "name": "Basilica Cistern + Medusa heads", "category": "Heritage", "vibes": ["Heritage", "Off-beat", "Architecture"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["cistern"] },
+      { "id": "ist-rooftop-dinner", "name": "Rooftop dinner overlooking the strait", "category": "Romantic", "vibes": ["Romantic", "Food", "Luxury"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 3, "indoor": false, "tags": ["rooftop"] }
+    ]
+  },
+  {
+    "destinationId": "mumbai",
+    "experiences": [
+      { "id": "bom-gateway", "name": "Gateway of India + Taj sunset", "category": "Landmark", "vibes": ["Urban", "Heritage", "Coastal"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["iconic", "gateway"] },
+      { "id": "bom-marine-drive", "name": "Marine Drive sundown walk", "category": "Coastal", "vibes": ["Coastal", "Relaxed", "Romantic"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["queen necklace"] },
+      { "id": "bom-elephanta", "name": "Elephanta Caves ferry", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Adventure"], "duration": 5, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["caves", "ferry"] },
+      { "id": "bom-dharavi", "name": "Dharavi community walk", "category": "Cultural", "vibes": ["Cultural", "Off-beat"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["responsible", "slum tour"] },
+      { "id": "bom-colaba-cafe", "name": "Colaba cafe + Leopold lunch", "category": "Food", "vibes": ["Food", "Cultural", "Cafes"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["leopold"] },
+      { "id": "bom-bandra-art", "name": "Bandra street art and chapels walk", "category": "Cultural", "vibes": ["Cultural", "Off-beat", "Urban"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["street art"] },
+      { "id": "bom-iskcon", "name": "ISKCON Juhu evening aarti", "category": "Spiritual", "vibes": ["Spiritual", "Cultural"], "duration": 1, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": true, "tags": ["aarti"] },
+      { "id": "bom-vada-pav", "name": "Vada pav + chai street crawl", "category": "Food", "vibes": ["Food", "Budget", "Cultural"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["street food"] },
+      { "id": "bom-bollywood", "name": "Bollywood studio tour", "category": "Cultural", "vibes": ["Cultural", "Family", "Off-beat"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": true, "tags": ["bollywood"] }
+    ]
+  },
+  {
+    "destinationId": "delhi",
+    "experiences": [
+      { "id": "del-red-fort", "name": "Red Fort + Chandni Chowk food walk", "category": "Heritage", "vibes": ["Heritage", "Food", "Cultural"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["mughal", "street food"] },
+      { "id": "del-humayun", "name": "Humayun's Tomb gardens", "category": "Heritage", "vibes": ["Heritage", "Architecture", "Relaxed"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["unesco", "mughal"] },
+      { "id": "del-qutub", "name": "Qutub Minar complex", "category": "Heritage", "vibes": ["Heritage", "Architecture"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["minar"] },
+      { "id": "del-lotus-temple", "name": "Lotus Temple meditation visit", "category": "Spiritual", "vibes": ["Spiritual", "Architecture", "Relaxed"], "duration": 1, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["lotus", "bahai"] },
+      { "id": "del-akshardham", "name": "Akshardham temple complex", "category": "Spiritual", "vibes": ["Spiritual", "Architecture", "Family"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["temple"] },
+      { "id": "del-india-gate", "name": "India Gate + Rajpath bike", "category": "Landmark", "vibes": ["Urban", "Heritage", "Family"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["india gate"] },
+      { "id": "del-paranthe-wali", "name": "Paranthe Wali Gali breakfast", "category": "Food", "vibes": ["Food", "Cultural", "Budget"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["paratha"] },
+      { "id": "del-hauz-khas", "name": "Hauz Khas village + lake", "category": "Cultural", "vibes": ["Cultural", "Cafes", "Nightlife"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": true, "tags": ["bars", "ruins"] },
+      { "id": "del-jama-masjid", "name": "Jama Masjid + Karim's", "category": "Spiritual", "vibes": ["Spiritual", "Food", "Heritage"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["mughal", "kebab"] }
+    ]
+  },
+  {
+    "destinationId": "jaipur",
+    "experiences": [
+      { "id": "jai-amber-fort", "name": "Amber Fort + Sheesh Mahal", "category": "Heritage", "vibes": ["Heritage", "Architecture", "Bucket-list"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["fort", "mirror"] },
+      { "id": "jai-hawa-mahal", "name": "Hawa Mahal photo stop + cafe", "category": "Landmark", "vibes": ["Architecture", "Cafes", "Heritage"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["pink", "iconic"] },
+      { "id": "jai-city-palace", "name": "City Palace + museum", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Architecture"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["palace"] },
+      { "id": "jai-jantar-mantar", "name": "Jantar Mantar observatory", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Family"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["unesco", "astronomy"] },
+      { "id": "jai-bapu-bazaar", "name": "Bapu Bazaar + Johari Bazaar shopping", "category": "Shopping", "vibes": ["Shopping", "Cultural", "Budget"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["jaipur prints", "jewellery"] },
+      { "id": "jai-nahargarh", "name": "Nahargarh Fort sunset", "category": "Heritage", "vibes": ["Heritage", "Romantic", "Adventure"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["sunset", "views"] },
+      { "id": "jai-laxman-jhula", "name": "Block-printing workshop in Bagru", "category": "Cultural", "vibes": ["Cultural", "Off-beat", "Family"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["printing", "workshop"] },
+      { "id": "jai-chokhi-dhani", "name": "Chokhi Dhani folk village dinner", "category": "Food", "vibes": ["Food", "Cultural", "Family"], "duration": 4, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["thali", "folk"] },
+      { "id": "jai-elephant-conservation", "name": "Elephant conservation centre visit", "category": "Nature", "vibes": ["Nature", "Family", "Off-beat"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["ethical"] }
+    ]
+  },
+  {
+    "destinationId": "udaipur",
+    "experiences": [
+      { "id": "udr-city-palace", "name": "City Palace + Crystal Gallery", "category": "Heritage", "vibes": ["Heritage", "Architecture", "Luxury"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["palace"] },
+      { "id": "udr-pichola-boat", "name": "Lake Pichola sunset boat", "category": "Romantic", "vibes": ["Romantic", "Coastal", "Bucket-list"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["boat", "sunset"] },
+      { "id": "udr-jag-mandir", "name": "Jag Mandir island visit", "category": "Heritage", "vibes": ["Heritage", "Luxury", "Romantic"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": false, "tags": ["island"] },
+      { "id": "udr-sajjangarh", "name": "Sajjangarh Monsoon Palace sunset", "category": "Landmark", "vibes": ["Heritage", "Romantic", "Nature"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["sunset", "views"] },
+      { "id": "udr-bagore", "name": "Bagore Ki Haveli dance show", "category": "Cultural", "vibes": ["Cultural", "Family"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": true, "tags": ["folk dance"] },
+      { "id": "udr-saheliyon", "name": "Saheliyon Ki Bari gardens", "category": "Nature", "vibes": ["Nature", "Relaxed", "Romantic"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["garden"] },
+      { "id": "udr-eklingji", "name": "Eklingji + Nagda temples day", "category": "Spiritual", "vibes": ["Spiritual", "Heritage", "Off-beat"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["temple"] },
+      { "id": "udr-haveli-dinner", "name": "Rooftop haveli dinner over the lake", "category": "Romantic", "vibes": ["Romantic", "Food", "Luxury"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": false, "tags": ["rooftop"] },
+      { "id": "udr-miniature-painting", "name": "Miniature painting workshop", "category": "Cultural", "vibes": ["Cultural", "Off-beat"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["art"] }
+    ]
+  },
+  {
+    "destinationId": "agra",
+    "experiences": [
+      { "id": "agr-taj-sunrise", "name": "Taj Mahal at sunrise", "category": "Heritage", "vibes": ["Heritage", "Bucket-list", "Romantic"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["taj", "iconic"] },
+      { "id": "agr-agra-fort", "name": "Agra Fort + Diwan-i-Khas", "category": "Heritage", "vibes": ["Heritage", "Architecture"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["mughal"] },
+      { "id": "agr-baby-taj", "name": "Itmad-ud-Daulah (Baby Taj)", "category": "Heritage", "vibes": ["Heritage", "Architecture", "Off-beat"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["mughal"] },
+      { "id": "agr-mehtab-bagh", "name": "Mehtab Bagh sunset view of the Taj", "category": "Romantic", "vibes": ["Romantic", "Heritage"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["sunset"] },
+      { "id": "agr-marble-inlay", "name": "Marble inlay workshop demo", "category": "Cultural", "vibes": ["Cultural", "Heritage"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["pietra dura"] },
+      { "id": "agr-petha-tour", "name": "Petha factory + Agra sweets crawl", "category": "Food", "vibes": ["Food", "Cultural", "Budget"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["sweets"] },
+      { "id": "agr-fatehpur-day", "name": "Fatehpur Sikri day trip", "category": "Heritage", "vibes": ["Heritage", "Bucket-list", "Off-beat"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["unesco"] },
+      { "id": "agr-bear-rescue", "name": "Wildlife SOS bear rescue centre", "category": "Nature", "vibes": ["Nature", "Family", "Off-beat"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["bears", "ethical"] }
+    ]
+  },
+  {
+    "destinationId": "varanasi",
+    "experiences": [
+      { "id": "var-ganga-aarti", "name": "Ganga Aarti at Dashashwamedh", "category": "Spiritual", "vibes": ["Spiritual", "Cultural", "Bucket-list"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["aarti", "ghat"] },
+      { "id": "var-sunrise-boat", "name": "Sunrise boat ride on the Ganges", "category": "Spiritual", "vibes": ["Spiritual", "Romantic", "Cultural"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["boat", "sunrise"] },
+      { "id": "var-sarnath", "name": "Sarnath Buddhist circuit", "category": "Spiritual", "vibes": ["Spiritual", "Heritage", "Off-beat"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["buddhist"] },
+      { "id": "var-vishwanath", "name": "Kashi Vishwanath darshan", "category": "Spiritual", "vibes": ["Spiritual", "Heritage"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["darshan"] },
+      { "id": "var-walk-ghats", "name": "Walking the ghats at dawn", "category": "Cultural", "vibes": ["Cultural", "Spiritual", "Relaxed"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["ghats"] },
+      { "id": "var-music-class", "name": "Sitar / tabla class with a guru", "category": "Cultural", "vibes": ["Cultural", "Off-beat"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["music"] },
+      { "id": "var-banarasi-silk", "name": "Banarasi silk weaver visit", "category": "Cultural", "vibes": ["Cultural", "Shopping", "Heritage"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["silk", "loom"] },
+      { "id": "var-kachori", "name": "Kachori sabzi breakfast at Kashi Chat", "category": "Food", "vibes": ["Food", "Budget", "Cultural"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["kachori"] }
+    ]
+  },
+  {
+    "destinationId": "goa",
+    "experiences": [
+      { "id": "goa-palolem", "name": "Palolem beach swim and sunbathe", "category": "Beach", "vibes": ["Beach", "Relaxed", "Romantic"], "duration": 4, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["beach"] },
+      { "id": "goa-old-goa", "name": "Old Goa churches walk", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Spiritual"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["basilica", "unesco"] },
+      { "id": "goa-fort-aguada", "name": "Fort Aguada + Sinquerim sunset", "category": "Heritage", "vibes": ["Heritage", "Coastal", "Romantic"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["fort"] },
+      { "id": "goa-anjuna-flea", "name": "Anjuna flea market (Wed)", "category": "Shopping", "vibes": ["Shopping", "Off-beat", "Beach"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["market"] },
+      { "id": "goa-dudhsagar", "name": "Dudhsagar Falls jeep trail", "category": "Adventure", "vibes": ["Adventure", "Nature"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["waterfall"] },
+      { "id": "goa-baga-nightlife", "name": "Baga nightlife stretch", "category": "Nightlife", "vibes": ["Nightlife", "Beach"], "duration": 4, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": true, "tags": ["clubs"] },
+      { "id": "goa-spice-plantation", "name": "Spice plantation tour + lunch", "category": "Nature", "vibes": ["Nature", "Cultural", "Food"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["spice"] },
+      { "id": "goa-fontainhas", "name": "Fontainhas Latin quarter walk", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Cafes"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["portuguese"] },
+      { "id": "goa-vinda-loca", "name": "Goan thali at a beach shack", "category": "Food", "vibes": ["Food", "Beach", "Cultural"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["fish curry"] }
+    ]
+  },
+  {
+    "destinationId": "munnar",
+    "experiences": [
+      { "id": "mnr-tea-estate", "name": "Tea estate walk + factory tour", "category": "Nature", "vibes": ["Nature", "Cultural", "Relaxed"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["tea"] },
+      { "id": "mnr-eravikulam", "name": "Eravikulam National Park (tahr)", "category": "Nature", "vibes": ["Nature", "Adventure", "Family"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["tahr"] },
+      { "id": "mnr-mattupetty", "name": "Mattupetty Dam boat ride", "category": "Nature", "vibes": ["Nature", "Family", "Relaxed"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["dam", "boat"] },
+      { "id": "mnr-top-station", "name": "Top Station viewpoint sunset", "category": "Nature", "vibes": ["Nature", "Romantic", "Mountains"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["sunset"] },
+      { "id": "mnr-spice-garden", "name": "Spice + cardamom garden tour", "category": "Cultural", "vibes": ["Cultural", "Nature", "Food"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["spices"] },
+      { "id": "mnr-anamudi-trek", "name": "Anamudi base trek (with permit)", "category": "Adventure", "vibes": ["Adventure", "Nature", "Mountains"], "duration": 5, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["trek"] },
+      { "id": "mnr-kalari", "name": "Kalaripayattu performance + ayurveda demo", "category": "Cultural", "vibes": ["Cultural", "Wellness", "Off-beat"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": true, "tags": ["martial art"] },
+      { "id": "mnr-kundala", "name": "Kundala Lake pedal boat", "category": "Nature", "vibes": ["Nature", "Family", "Romantic"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["lake"] }
+    ]
+  },
+  {
+    "destinationId": "alleppey",
+    "experiences": [
+      { "id": "alp-houseboat", "name": "Overnight houseboat on backwaters", "category": "Romantic", "vibes": ["Romantic", "Nature", "Bucket-list"], "duration": 24, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": true, "tags": ["houseboat"] },
+      { "id": "alp-kumarakom", "name": "Kumarakom Bird Sanctuary boat", "category": "Nature", "vibes": ["Nature", "Off-beat", "Relaxed"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["birds"] },
+      { "id": "alp-village-canoe", "name": "Village canoe tour through canals", "category": "Cultural", "vibes": ["Cultural", "Nature", "Off-beat"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["canoe"] },
+      { "id": "alp-snake-boat", "name": "Snake Boat race day (August)", "category": "Cultural", "vibes": ["Cultural", "Family", "Bucket-list"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["race"] },
+      { "id": "alp-beach", "name": "Alappuzha Beach + pier sunset", "category": "Beach", "vibes": ["Beach", "Relaxed"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["pier"] },
+      { "id": "alp-toddy-shop", "name": "Toddy shop fish meal", "category": "Food", "vibes": ["Food", "Off-beat", "Budget"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["toddy"] },
+      { "id": "alp-ayurveda", "name": "Ayurveda treatment session", "category": "Wellness", "vibes": ["Wellness", "Relaxed"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": true, "tags": ["massage"] },
+      { "id": "alp-paddy-walk", "name": "Paddy field walk + farm visit", "category": "Nature", "vibes": ["Nature", "Off-beat", "Cultural"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["farm"] }
+    ]
+  },
+  {
+    "destinationId": "bangalore",
+    "experiences": [
+      { "id": "blr-lalbagh", "name": "Lalbagh Botanical Garden walk", "category": "Nature", "vibes": ["Nature", "Family", "Relaxed"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["botanical"] },
+      { "id": "blr-cubbon", "name": "Cubbon Park morning cycle", "category": "Nature", "vibes": ["Nature", "Relaxed", "Urban"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["park"] },
+      { "id": "blr-mg-road", "name": "MG Road + Brigade Road cafes", "category": "Food", "vibes": ["Food", "Cafes", "Urban"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["coffee"] },
+      { "id": "blr-nandi", "name": "Nandi Hills sunrise drive", "category": "Adventure", "vibes": ["Adventure", "Nature", "Romantic"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["sunrise"] },
+      { "id": "blr-palace", "name": "Bangalore Palace tour", "category": "Heritage", "vibes": ["Heritage", "Architecture"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["palace"] },
+      { "id": "blr-beer-walk", "name": "Brewery hop in Indiranagar", "category": "Nightlife", "vibes": ["Nightlife", "Food"], "duration": 4, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": true, "tags": ["craft beer"] },
+      { "id": "blr-iskcon", "name": "ISKCON temple evening", "category": "Spiritual", "vibes": ["Spiritual", "Family"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": true, "tags": ["temple"] },
+      { "id": "blr-vidhana", "name": "Vidhana Soudha + Cubbon dusk", "category": "Landmark", "vibes": ["Architecture", "Heritage"], "duration": 1, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["state building"] },
+      { "id": "blr-dosa", "name": "Dosa breakfast at MTR or CTR", "category": "Food", "vibes": ["Food", "Cultural", "Budget"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["dosa"] }
+    ]
+  },
+  {
+    "destinationId": "hyderabad",
+    "experiences": [
+      { "id": "hyd-charminar", "name": "Charminar at dusk + Laad Bazaar", "category": "Heritage", "vibes": ["Heritage", "Shopping", "Cultural"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["bangles"] },
+      { "id": "hyd-golconda", "name": "Golconda Fort + sound and light", "category": "Heritage", "vibes": ["Heritage", "Architecture"], "duration": 3, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["fort"] },
+      { "id": "hyd-chowmahalla", "name": "Chowmahalla Palace", "category": "Heritage", "vibes": ["Heritage", "Architecture"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["nizam"] },
+      { "id": "hyd-ramoji", "name": "Ramoji Film City day", "category": "Family", "vibes": ["Family", "Cultural", "Off-beat"], "duration": 8, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["film city"] },
+      { "id": "hyd-biryani", "name": "Paradise biryani lunch", "category": "Food", "vibes": ["Food", "Cultural", "Bucket-list"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["biryani"] },
+      { "id": "hyd-qutb-shahi", "name": "Qutb Shahi tombs", "category": "Heritage", "vibes": ["Heritage", "Off-beat"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["tombs"] },
+      { "id": "hyd-hussain-sagar", "name": "Hussain Sagar Buddha statue + boat", "category": "Landmark", "vibes": ["Family", "Relaxed", "Urban"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["lake"] },
+      { "id": "hyd-falaknuma-tea", "name": "Falaknuma Palace high tea", "category": "Food", "vibes": ["Food", "Luxury", "Romantic"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 3, "indoor": true, "tags": ["palace"] }
+    ]
+  },
+  {
+    "destinationId": "kolkata",
+    "experiences": [
+      { "id": "ccu-victoria", "name": "Victoria Memorial gardens + museum", "category": "Heritage", "vibes": ["Heritage", "Architecture", "Family"], "duration": 3, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["british raj"] },
+      { "id": "ccu-howrah-bridge", "name": "Howrah Bridge sunset walk", "category": "Landmark", "vibes": ["Urban", "Coastal"], "duration": 1, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["bridge"] },
+      { "id": "ccu-indian-museum", "name": "Indian Museum collection", "category": "Cultural", "vibes": ["Cultural", "Heritage", "Family"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["museum"] },
+      { "id": "ccu-kumartuli", "name": "Kumartuli sculptors' quarter", "category": "Cultural", "vibes": ["Cultural", "Off-beat", "Heritage"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["clay sculptors"] },
+      { "id": "ccu-durga-puja", "name": "Durga Puja pandal hopping (Oct)", "category": "Cultural", "vibes": ["Cultural", "Bucket-list", "Spiritual"], "duration": 6, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["festival"] },
+      { "id": "ccu-tram", "name": "Heritage tram ride through old town", "category": "Heritage", "vibes": ["Heritage", "Relaxed", "Cultural"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["tram"] },
+      { "id": "ccu-fish-thali", "name": "Bengali fish thali at 6 Ballygunge Place", "category": "Food", "vibes": ["Food", "Cultural"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 2, "indoor": true, "tags": ["bengali"] },
+      { "id": "ccu-park-street", "name": "Park Street nightlife + coffee", "category": "Nightlife", "vibes": ["Nightlife", "Cafes", "Urban"], "duration": 3, "timeOfDay": ["evening"], "budgetTier": 2, "indoor": true, "tags": ["clubs"] },
+      { "id": "ccu-mother-house", "name": "Mother Teresa's Motherhouse visit", "category": "Spiritual", "vibes": ["Spiritual", "Cultural", "Heritage"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["mother teresa"] }
+    ]
+  },
+  {
+    "destinationId": "rishikesh",
+    "experiences": [
+      { "id": "rsh-ganga-aarti", "name": "Triveni Ghat evening Ganga Aarti", "category": "Spiritual", "vibes": ["Spiritual", "Cultural"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["aarti"] },
+      { "id": "rsh-rafting", "name": "White-water rafting on the Ganga", "category": "Adventure", "vibes": ["Adventure", "Nature", "Family"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["rafting"] },
+      { "id": "rsh-yoga", "name": "Morning yoga at an ashram", "category": "Wellness", "vibes": ["Wellness", "Spiritual"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["yoga"] },
+      { "id": "rsh-beatles", "name": "Beatles Ashram (Chaurasi Kutia) walk", "category": "Cultural", "vibes": ["Cultural", "Off-beat"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["beatles"] },
+      { "id": "rsh-laxman-jhula", "name": "Laxman Jhula + temples loop", "category": "Cultural", "vibes": ["Cultural", "Spiritual", "Heritage"], "duration": 2, "timeOfDay": ["afternoon", "evening"], "budgetTier": 1, "indoor": false, "tags": ["bridges"] },
+      { "id": "rsh-meditation-cave", "name": "Vashishtha Cave meditation", "category": "Spiritual", "vibes": ["Spiritual", "Wellness", "Off-beat"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["meditation"] },
+      { "id": "rsh-neelkanth", "name": "Neelkanth Mahadev temple drive", "category": "Spiritual", "vibes": ["Spiritual", "Heritage"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["temple"] },
+      { "id": "rsh-cafe-walk", "name": "Cafe walk on the Ganga banks", "category": "Cafes", "vibes": ["Cafes", "Relaxed", "Food"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["cafe"] }
+    ]
+  },
+  {
+    "destinationId": "manali",
+    "experiences": [
+      { "id": "mna-solang", "name": "Solang Valley adventure sports", "category": "Adventure", "vibes": ["Adventure", "Family", "Mountains"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["paraglide", "snow"] },
+      { "id": "mna-rohtang", "name": "Rohtang Pass day (with permit)", "category": "Adventure", "vibes": ["Adventure", "Mountains", "Bucket-list"], "duration": 8, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["pass"] },
+      { "id": "mna-hadimba", "name": "Hadimba Devi Temple in cedars", "category": "Spiritual", "vibes": ["Spiritual", "Heritage", "Nature"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["temple"] },
+      { "id": "mna-old-manali", "name": "Old Manali cafe stretch", "category": "Cafes", "vibes": ["Cafes", "Relaxed", "Off-beat"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["cafes"] },
+      { "id": "mna-vashisht", "name": "Vashisht hot springs", "category": "Wellness", "vibes": ["Wellness", "Relaxed", "Heritage"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": true, "tags": ["springs"] },
+      { "id": "mna-beas-walk", "name": "Beas River walk in Manu market", "category": "Nature", "vibes": ["Nature", "Relaxed"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["river"] },
+      { "id": "mna-jogini", "name": "Jogini Falls trek", "category": "Adventure", "vibes": ["Adventure", "Nature"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["trek", "falls"] },
+      { "id": "mna-naggar-castle", "name": "Naggar Castle + Roerich art gallery", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Off-beat"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["castle"] }
+    ]
+  },
+  {
+    "destinationId": "leh-ladakh",
+    "experiences": [
+      { "id": "leh-pangong", "name": "Pangong Lake day trip", "category": "Nature", "vibes": ["Nature", "Bucket-list", "Mountains"], "duration": 10, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["lake", "blue"] },
+      { "id": "leh-nubra", "name": "Nubra Valley overnight (Hunder dunes)", "category": "Adventure", "vibes": ["Adventure", "Nature", "Bucket-list"], "duration": 24, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": true, "tags": ["bactrian camel"] },
+      { "id": "leh-khardung", "name": "Khardung La drive", "category": "Adventure", "vibes": ["Adventure", "Mountains", "Bucket-list"], "duration": 6, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["pass"] },
+      { "id": "leh-thiksey", "name": "Thiksey Monastery dawn prayers", "category": "Spiritual", "vibes": ["Spiritual", "Cultural", "Heritage"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["monastery"] },
+      { "id": "leh-magnetic", "name": "Magnetic Hill + Sangam (Indus-Zanskar)", "category": "Nature", "vibes": ["Nature", "Off-beat", "Family"], "duration": 3, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["confluence"] },
+      { "id": "leh-shanti-stupa", "name": "Shanti Stupa sunset", "category": "Spiritual", "vibes": ["Spiritual", "Romantic", "Mountains"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["stupa"] },
+      { "id": "leh-leh-palace", "name": "Leh Palace + old town walk", "category": "Heritage", "vibes": ["Heritage", "Cultural"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["palace"] },
+      { "id": "leh-momos", "name": "Thukpa + momos at a local cafe", "category": "Food", "vibes": ["Food", "Cultural", "Budget"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["momos"] }
+    ]
+  },
+  {
+    "destinationId": "darjeeling",
+    "experiences": [
+      { "id": "djl-tiger-hill", "name": "Tiger Hill Kanchenjunga sunrise", "category": "Nature", "vibes": ["Nature", "Mountains", "Bucket-list"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["sunrise"] },
+      { "id": "djl-toy-train", "name": "Darjeeling Toy Train joyride", "category": "Heritage", "vibes": ["Heritage", "Family", "Off-beat"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["unesco", "train"] },
+      { "id": "djl-tea-tour", "name": "Happy Valley tea estate visit", "category": "Nature", "vibes": ["Nature", "Cultural", "Heritage"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["tea"] },
+      { "id": "djl-peace-pagoda", "name": "Japanese Peace Pagoda + temple", "category": "Spiritual", "vibes": ["Spiritual", "Relaxed"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["pagoda"] },
+      { "id": "djl-himalayan-zoo", "name": "Padmaja Naidu Himalayan Zoo", "category": "Family", "vibes": ["Family", "Nature"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["zoo", "snow leopard"] },
+      { "id": "djl-mall-walk", "name": "Mall Road and Glenary's", "category": "Cafes", "vibes": ["Cafes", "Relaxed", "Food"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["cafe"] },
+      { "id": "djl-ropeway", "name": "Darjeeling Ropeway gondola", "category": "Adventure", "vibes": ["Adventure", "Family", "Nature"], "duration": 1, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["ropeway"] },
+      { "id": "djl-batasia", "name": "Batasia Loop war memorial", "category": "Heritage", "vibes": ["Heritage", "Off-beat"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["memorial"] }
+    ]
+  },
+  {
+    "destinationId": "hampi",
+    "experiences": [
+      { "id": "hmp-virupaksha", "name": "Virupaksha Temple + bazaar", "category": "Spiritual", "vibes": ["Spiritual", "Heritage", "Cultural"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["temple"] },
+      { "id": "hmp-vittala", "name": "Vittala Temple + stone chariot", "category": "Heritage", "vibes": ["Heritage", "Bucket-list", "Cultural"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["chariot"] },
+      { "id": "hmp-hemakuta", "name": "Hemakuta Hill sunset", "category": "Nature", "vibes": ["Nature", "Romantic", "Heritage"], "duration": 2, "timeOfDay": ["evening"], "budgetTier": 1, "indoor": false, "tags": ["sunset"] },
+      { "id": "hmp-coracle", "name": "Coracle boat ride on the Tungabhadra", "category": "Adventure", "vibes": ["Adventure", "Off-beat", "Nature"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["coracle"] },
+      { "id": "hmp-anegundi", "name": "Hippie Island (Anegundi) scoot", "category": "Adventure", "vibes": ["Adventure", "Off-beat", "Relaxed"], "duration": 4, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["scooter"] },
+      { "id": "hmp-elephant-stables", "name": "Royal Enclosure + Elephant Stables", "category": "Heritage", "vibes": ["Heritage", "Architecture"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["royal"] },
+      { "id": "hmp-matanga", "name": "Matanga Hill sunrise climb", "category": "Adventure", "vibes": ["Adventure", "Nature", "Bucket-list"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["sunrise"] },
+      { "id": "hmp-cafe-mango", "name": "Mango Tree cafe lunch", "category": "Cafes", "vibes": ["Cafes", "Relaxed", "Food"], "duration": 1, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": true, "tags": ["cafe"] }
+    ]
+  },
+  {
+    "destinationId": "pondicherry",
+    "experiences": [
+      { "id": "pdy-white-town", "name": "White Town cycle through French quarter", "category": "Heritage", "vibes": ["Heritage", "Cultural", "Romantic"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["french"] },
+      { "id": "pdy-promenade", "name": "Promenade Beach sunrise + cafe", "category": "Coastal", "vibes": ["Coastal", "Relaxed", "Romantic"], "duration": 2, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["beach"] },
+      { "id": "pdy-auroville", "name": "Auroville + Matrimandir visit", "category": "Spiritual", "vibes": ["Spiritual", "Cultural", "Architecture"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["meditation"] },
+      { "id": "pdy-paradise", "name": "Paradise Beach boat trip", "category": "Beach", "vibes": ["Beach", "Family", "Relaxed"], "duration": 4, "timeOfDay": ["morning"], "budgetTier": 1, "indoor": false, "tags": ["beach"] },
+      { "id": "pdy-aurobindo", "name": "Sri Aurobindo Ashram", "category": "Spiritual", "vibes": ["Spiritual", "Cultural"], "duration": 1, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": false, "tags": ["ashram"] },
+      { "id": "pdy-french-cafe", "name": "French cafe brunch at Baker Street", "category": "Cafes", "vibes": ["Cafes", "Food", "Romantic"], "duration": 2, "timeOfDay": ["morning", "afternoon"], "budgetTier": 1, "indoor": true, "tags": ["bakery"] },
+      { "id": "pdy-arikamedu", "name": "Arikamedu Roman trading site", "category": "Heritage", "vibes": ["Heritage", "Off-beat"], "duration": 2, "timeOfDay": ["afternoon"], "budgetTier": 1, "indoor": false, "tags": ["roman"] },
+      { "id": "pdy-scuba-chunnambar", "name": "Scuba intro at Chunnambar", "category": "Adventure", "vibes": ["Adventure", "Beach", "Off-beat"], "duration": 3, "timeOfDay": ["morning"], "budgetTier": 2, "indoor": false, "tags": ["scuba"] }
+    ]
+  }
+]
